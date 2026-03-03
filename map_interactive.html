@@ -1,0 +1,4738 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b8af85bcbaeb458e625e19488a341b82 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position:fixed; bottom:30px; left:30px; z-index:9999;
+     background:white; padding:12px 16px; border-radius:8px;
+     border:1px solid #ccc; font-size:13px; line-height:1.8;">
+  <b>LISA 类型（均价 × 综合可达性）</b><br>
+  <span style="background:#d7191c;width:14px;height:14px;display:inline-block;border-radius:50%;"></span> HH：高房价-高可达<br>
+  <span style="background:#fdae61;width:14px;height:14px;display:inline-block;border-radius:50%;"></span> HL：高房价-低可达（错位）<br>
+  <span style="background:#abd9e9;width:14px;height:14px;display:inline-block;border-radius:50%;"></span> LH：低房价-高可达<br>
+  <span style="background:#2c7bb6;width:14px;height:14px;display:inline-block;border-radius:50%;"></span> LL：低房价-低可达<br>
+  <span style="background:#cccccc;width:14px;height:14px;display:inline-block;border-radius:50%;"></span> ns：不显著<br>
+  <hr style="margin:6px 0;">
+  <span>⚠</span> 可达性沙漠街道（6个）
+</div>
+    
+            <div class="folium-map" id="map_b8af85bcbaeb458e625e19488a341b82" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b8af85bcbaeb458e625e19488a341b82 = L.map(
+                "map_b8af85bcbaeb458e625e19488a341b82",
+                {
+                    center: [39.13, 117.2],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e3e005d914ca02f8583ce2a183346461 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e3e005d914ca02f8583ce2a183346461.addTo(map_b8af85bcbaeb458e625e19488a341b82);
+        
+    
+            var feature_group_095fcc60a7aad0d96a38a88ccff66775 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f48b46b2360673dfa09fdc154880bf36 = L.circleMarker(
+                [39.124809, 117.198688],
+                {"bubblingMouseEvents": true, "color": "#f88c51", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f88c51", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.494463087660185, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_0a1bed6f0f7c3d306d506507090f1c38 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_44749c171d4915b17a7ff2e340ed3e7a = $(`<div id="html_44749c171d4915b17a7ff2e340ed3e7a" style="width: 100.0%; height: 100.0%;">     <b>劝业场街道</b>（和平区）<br>     综合可达性：6.286<br>     菜市场：0.000229<br>     基层医疗：21.474<br>     三甲医院：0.000<br>     公园：18.291     </div>`)[0];
+                popup_0a1bed6f0f7c3d306d506507090f1c38.setContent(html_44749c171d4915b17a7ff2e340ed3e7a);
+            
+        
+
+        circle_marker_f48b46b2360673dfa09fdc154880bf36.bindPopup(popup_0a1bed6f0f7c3d306d506507090f1c38)
+        ;
+
+        
+    
+    
+            circle_marker_f48b46b2360673dfa09fdc154880bf36.bindTooltip(
+                `<div>
+                     劝业场街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9db6e194aa5ef5beb03624c432d6764a = L.circleMarker(
+                [39.118254, 117.216616],
+                {"bubblingMouseEvents": true, "color": "#bb1526", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#bb1526", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.624628689746001, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_0a66f89ecdf068567272626c241e26a4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d1af7d0f16e03bb91397b5c17ac364bd = $(`<div id="html_d1af7d0f16e03bb91397b5c17ac364bd" style="width: 100.0%; height: 100.0%;">     <b>小白楼街道</b>（和平区）<br>     综合可达性：1.124<br>     菜市场：0.000036<br>     基层医疗：6.159<br>     三甲医院：0.000<br>     公园：12.318     </div>`)[0];
+                popup_0a66f89ecdf068567272626c241e26a4.setContent(html_d1af7d0f16e03bb91397b5c17ac364bd);
+            
+        
+
+        circle_marker_9db6e194aa5ef5beb03624c432d6764a.bindPopup(popup_0a66f89ecdf068567272626c241e26a4)
+        ;
+
+        
+    
+    
+            circle_marker_9db6e194aa5ef5beb03624c432d6764a.bindTooltip(
+                `<div>
+                     小白楼街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb82a0720f61eda59b8eb5fd8ed38886 = L.circleMarker(
+                [39.117764, 117.197654],
+                {"bubblingMouseEvents": true, "color": "#f26841", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f26841", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.684237898632583, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_de6623d4b14d24f1b2f48647aa974daf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_55cbf0bfb093f63e0b1c2ea5477b6f5c = $(`<div id="html_55cbf0bfb093f63e0b1c2ea5477b6f5c" style="width: 100.0%; height: 100.0%;">     <b>五大道街道</b>（和平区）<br>     综合可达性：4.829<br>     菜市场：0.000182<br>     基层医疗：3.182<br>     三甲医院：0.000<br>     公园：12.281     </div>`)[0];
+                popup_de6623d4b14d24f1b2f48647aa974daf.setContent(html_55cbf0bfb093f63e0b1c2ea5477b6f5c);
+            
+        
+
+        circle_marker_eb82a0720f61eda59b8eb5fd8ed38886.bindPopup(popup_de6623d4b14d24f1b2f48647aa974daf)
+        ;
+
+        
+    
+    
+            circle_marker_eb82a0720f61eda59b8eb5fd8ed38886.bindTooltip(
+                `<div>
+                     五大道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5c240dc5e1c8e730c5571c1b1f260c9 = L.circleMarker(
+                [39.129289, 117.206937],
+                {"bubblingMouseEvents": true, "color": "#bd1726", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#bd1726", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.659516748502387, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_897f3fcd90a600fcf75abcfc65da5121 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cb7f9c0b8aa02d7d681a71d9d4845f05 = $(`<div id="html_cb7f9c0b8aa02d7d681a71d9d4845f05" style="width: 100.0%; height: 100.0%;">     <b>新兴街道</b>（和平区）<br>     综合可达性：1.186<br>     菜市场：0.000034<br>     基层医疗：6.355<br>     三甲医院：0.000<br>     公园：25.420     </div>`)[0];
+                popup_897f3fcd90a600fcf75abcfc65da5121.setContent(html_cb7f9c0b8aa02d7d681a71d9d4845f05);
+            
+        
+
+        circle_marker_c5c240dc5e1c8e730c5571c1b1f260c9.bindPopup(popup_897f3fcd90a600fcf75abcfc65da5121)
+        ;
+
+        
+    
+    
+            circle_marker_c5c240dc5e1c8e730c5571c1b1f260c9.bindTooltip(
+                `<div>
+                     新兴街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a63ac7c5f965ffdcf78bf33e078dfa2 = L.circleMarker(
+                [39.115917, 117.191496],
+                {"bubblingMouseEvents": true, "color": "#f57748", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f57748", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.020279886994217, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_465781e17fedcf804668a6bdaf7c1cd3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9efb1d0e69fc7228e0ce797bcd5442d8 = $(`<div id="html_9efb1d0e69fc7228e0ce797bcd5442d8" style="width: 100.0%; height: 100.0%;">     <b>南营门街道</b>（和平区）<br>     综合可达性：5.433<br>     菜市场：0.000194<br>     基层医疗：5.699<br>     三甲医院：5.699<br>     公园：12.281     </div>`)[0];
+                popup_465781e17fedcf804668a6bdaf7c1cd3.setContent(html_9efb1d0e69fc7228e0ce797bcd5442d8);
+            
+        
+
+        circle_marker_0a63ac7c5f965ffdcf78bf33e078dfa2.bindPopup(popup_465781e17fedcf804668a6bdaf7c1cd3)
+        ;
+
+        
+    
+    
+            circle_marker_0a63ac7c5f965ffdcf78bf33e078dfa2.bindTooltip(
+                `<div>
+                     南营门街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a15d5b4985f4cd385ba1b8a062ff6a4 = L.circleMarker(
+                [39.130638, 117.192154],
+                {"bubblingMouseEvents": true, "color": "#fed884", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fed884", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.364354743183437, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_7f354f630afecfc0c2348188341d09d5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_df85b1faffb7dc76a6a2897fc52d5cbc = $(`<div id="html_df85b1faffb7dc76a6a2897fc52d5cbc" style="width: 100.0%; height: 100.0%;">     <b>南市街道</b>（和平区）<br>     综合可达性：9.650<br>     菜市场：0.000363<br>     基层医疗：7.568<br>     三甲医院：0.000<br>     公园：22.705     </div>`)[0];
+                popup_7f354f630afecfc0c2348188341d09d5.setContent(html_df85b1faffb7dc76a6a2897fc52d5cbc);
+            
+        
+
+        circle_marker_7a15d5b4985f4cd385ba1b8a062ff6a4.bindPopup(popup_7f354f630afecfc0c2348188341d09d5)
+        ;
+
+        
+    
+    
+            circle_marker_7a15d5b4985f4cd385ba1b8a062ff6a4.bindTooltip(
+                `<div>
+                     南市街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd57098690e5fc0ce798b222b5eccf8c = L.circleMarker(
+                [39.122217, 117.2285],
+                {"bubblingMouseEvents": true, "color": "#da362a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#da362a", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.539297177299105, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_145a984420217f9553fcd995eebdea58 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_928531590f84c6d2ad7765167086107c = $(`<div id="html_928531590f84c6d2ad7765167086107c" style="width: 100.0%; height: 100.0%;">     <b>大王庄街道</b>（河东区）<br>     综合可达性：2.769<br>     菜市场：0.000106<br>     基层医疗：4.962<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_145a984420217f9553fcd995eebdea58.setContent(html_928531590f84c6d2ad7765167086107c);
+            
+        
+
+        circle_marker_bd57098690e5fc0ce798b222b5eccf8c.bindPopup(popup_145a984420217f9553fcd995eebdea58)
+        ;
+
+        
+    
+    
+            circle_marker_bd57098690e5fc0ce798b222b5eccf8c.bindTooltip(
+                `<div>
+                     大王庄街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b997cd5fae1a1d9d66dbe0e3ec776efa = L.circleMarker(
+                [39.112605, 117.242882],
+                {"bubblingMouseEvents": true, "color": "#e0422f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e0422f", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.822229328469693, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_500b70fb4467e9779ab6820a18bb17dc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_84634999b4b92caee5b806538a61fb18 = $(`<div id="html_84634999b4b92caee5b806538a61fb18" style="width: 100.0%; height: 100.0%;">     <b>大直沽街道</b>（河东区）<br>     综合可达性：3.278<br>     菜市场：0.000120<br>     基层医疗：0.000<br>     三甲医院：4.535<br>     公园：0.000     </div>`)[0];
+                popup_500b70fb4467e9779ab6820a18bb17dc.setContent(html_84634999b4b92caee5b806538a61fb18);
+            
+        
+
+        circle_marker_b997cd5fae1a1d9d66dbe0e3ec776efa.bindPopup(popup_500b70fb4467e9779ab6820a18bb17dc)
+        ;
+
+        
+    
+    
+            circle_marker_b997cd5fae1a1d9d66dbe0e3ec776efa.bindTooltip(
+                `<div>
+                     大直沽街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab679839f66d11188b7b283b954ea390 = L.circleMarker(
+                [39.109545, 117.26582],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.014878189325904, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_38b254518257ddc0a43fc626ba7cd784 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_58c701bb492b03ae83199eb5f7654b3f = $(`<div id="html_58c701bb492b03ae83199eb5f7654b3f" style="width: 100.0%; height: 100.0%;">     <b>中山门街道</b>（河东区）<br>     综合可达性：0.027<br>     菜市场：0.000000<br>     基层医疗：2.573<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_38b254518257ddc0a43fc626ba7cd784.setContent(html_58c701bb492b03ae83199eb5f7654b3f);
+            
+        
+
+        circle_marker_ab679839f66d11188b7b283b954ea390.bindPopup(popup_38b254518257ddc0a43fc626ba7cd784)
+        ;
+
+        
+    
+    
+            circle_marker_ab679839f66d11188b7b283b954ea390.bindTooltip(
+                `<div>
+                     中山门街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_137bbc5ee1cf583b84956b9a1a7b0344 = L.circleMarker(
+                [39.092503, 117.252172],
+                {"bubblingMouseEvents": true, "color": "#d83128", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d83128", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.451625937050007, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_f8495129619136b463697a5f2fe73aee = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4f856c8171b680795d25deb469057022 = $(`<div id="html_4f856c8171b680795d25deb469057022" style="width: 100.0%; height: 100.0%;">     <b>富民路街道</b>（河东区）<br>     综合可达性：2.611<br>     菜市场：0.000102<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_f8495129619136b463697a5f2fe73aee.setContent(html_4f856c8171b680795d25deb469057022);
+            
+        
+
+        circle_marker_137bbc5ee1cf583b84956b9a1a7b0344.bindPopup(popup_f8495129619136b463697a5f2fe73aee)
+        ;
+
+        
+    
+    
+            circle_marker_137bbc5ee1cf583b84956b9a1a7b0344.bindTooltip(
+                `<div>
+                     富民路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ddc9421858477b21f1da66f0ce1fe317 = L.circleMarker(
+                [39.101022, 117.281744],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.033588957574806, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_6c479083b17ccf6ad0da6a1e34650f03 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1bbb4592110da75b1d443f8f4f6c4d1e = $(`<div id="html_1bbb4592110da75b1d443f8f4f6c4d1e" style="width: 100.0%; height: 100.0%;">     <b>二号桥街道</b>（河东区）<br>     综合可达性：0.060<br>     菜市场：0.000000<br>     基层医疗：5.808<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_6c479083b17ccf6ad0da6a1e34650f03.setContent(html_1bbb4592110da75b1d443f8f4f6c4d1e);
+            
+        
+
+        circle_marker_ddc9421858477b21f1da66f0ce1fe317.bindPopup(popup_6c479083b17ccf6ad0da6a1e34650f03)
+        ;
+
+        
+    
+    
+            circle_marker_ddc9421858477b21f1da66f0ce1fe317.bindTooltip(
+                `<div>
+                     二号桥街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b11e665e5715406a89dfe71510b90be = L.circleMarker(
+                [39.140904, 117.218164],
+                {"bubblingMouseEvents": true, "color": "#a90426", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a90426", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.121143660414293, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_092a97494bed2e51ea5a4a4b05a6ee6a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_30f81ecd49bef9770f00f1e6359c0794 = $(`<div id="html_30f81ecd49bef9770f00f1e6359c0794" style="width: 100.0%; height: 100.0%;">     <b>春华街道</b>（河东区）<br>     综合可达性：0.218<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：4.968<br>     公园：0.000     </div>`)[0];
+                popup_092a97494bed2e51ea5a4a4b05a6ee6a.setContent(html_30f81ecd49bef9770f00f1e6359c0794);
+            
+        
+
+        circle_marker_9b11e665e5715406a89dfe71510b90be.bindPopup(popup_092a97494bed2e51ea5a4a4b05a6ee6a)
+        ;
+
+        
+    
+    
+            circle_marker_9b11e665e5715406a89dfe71510b90be.bindTooltip(
+                `<div>
+                     春华街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c0d0a586945d1e3f474211c2a4dbe26 = L.circleMarker(
+                [39.128665, 117.241497],
+                {"bubblingMouseEvents": true, "color": "#a70226", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a70226", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.068296888209056, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_fe3d6d2fd37c10cff692021e26aafee5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a61887df38a17585e186e756e40f68fa = $(`<div id="html_a61887df38a17585e186e756e40f68fa" style="width: 100.0%; height: 100.0%;">     <b>唐家口街道</b>（河东区）<br>     综合可达性：0.123<br>     菜市场：0.000000<br>     基层医疗：2.674<br>     三甲医院：0.000<br>     公园：9.664     </div>`)[0];
+                popup_fe3d6d2fd37c10cff692021e26aafee5.setContent(html_a61887df38a17585e186e756e40f68fa);
+            
+        
+
+        circle_marker_8c0d0a586945d1e3f474211c2a4dbe26.bindPopup(popup_fe3d6d2fd37c10cff692021e26aafee5)
+        ;
+
+        
+    
+    
+            circle_marker_8c0d0a586945d1e3f474211c2a4dbe26.bindTooltip(
+                `<div>
+                     唐家口街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b0a27611eaa5fc0c273290f23761605 = L.circleMarker(
+                [39.148279, 117.24318],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.015221974899719, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_e042d493ef69b17becf86378d14a5b73 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e9daa00d79a75b972fc567afcc117a13 = $(`<div id="html_e9daa00d79a75b972fc567afcc117a13" style="width: 100.0%; height: 100.0%;">     <b>向阳楼街道</b>（河东区）<br>     综合可达性：0.027<br>     菜市场：0.000000<br>     基层医疗：2.632<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_e042d493ef69b17becf86378d14a5b73.setContent(html_e9daa00d79a75b972fc567afcc117a13);
+            
+        
+
+        circle_marker_2b0a27611eaa5fc0c273290f23761605.bindPopup(popup_e042d493ef69b17becf86378d14a5b73)
+        ;
+
+        
+    
+    
+            circle_marker_2b0a27611eaa5fc0c273290f23761605.bindTooltip(
+                `<div>
+                     向阳楼街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0af5e31fd29c7b4f1361e8ffdc3392ae = L.circleMarker(
+                [39.14637, 117.242703],
+                {"bubblingMouseEvents": true, "color": "#ce2827", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ce2827", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.16048449706338, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_5da6d3edee57bdaedd258e56428e576d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6c746494cff4adc76c5b98053e7f20d2 = $(`<div id="html_6c746494cff4adc76c5b98053e7f20d2" style="width: 100.0%; height: 100.0%;">     <b>常州道街道</b>（河东区）<br>     综合可达性：2.088<br>     菜市场：0.000078<br>     基层医疗：8.074<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_5da6d3edee57bdaedd258e56428e576d.setContent(html_6c746494cff4adc76c5b98053e7f20d2);
+            
+        
+
+        circle_marker_0af5e31fd29c7b4f1361e8ffdc3392ae.bindPopup(popup_5da6d3edee57bdaedd258e56428e576d)
+        ;
+
+        
+    
+    
+            circle_marker_0af5e31fd29c7b4f1361e8ffdc3392ae.bindTooltip(
+                `<div>
+                     常州道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f3582533cfc072dfcaa831df7bf3315 = L.circleMarker(
+                [39.110321, 117.274448],
+                {"bubblingMouseEvents": true, "color": "#ab0626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ab0626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.165993024772687, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_0faa592445157294c4f8c3f11fa9d5e6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c34f3118c11db359f34c2d7c69c65e43 = $(`<div id="html_c34f3118c11db359f34c2d7c69c65e43" style="width: 100.0%; height: 100.0%;">     <b>上杭路街道</b>（河东区）<br>     综合可达性：0.299<br>     菜市场：0.000000<br>     基层医疗：23.707<br>     三甲医院：0.000<br>     公园：5.284     </div>`)[0];
+                popup_0faa592445157294c4f8c3f11fa9d5e6.setContent(html_c34f3118c11db359f34c2d7c69c65e43);
+            
+        
+
+        circle_marker_2f3582533cfc072dfcaa831df7bf3315.bindPopup(popup_0faa592445157294c4f8c3f11fa9d5e6)
+        ;
+
+        
+    
+    
+            circle_marker_2f3582533cfc072dfcaa831df7bf3315.bindTooltip(
+                `<div>
+                     上杭路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13dd9a07620ec0fd437bdf401d08eafd = L.circleMarker(
+                [39.14234, 117.276584],
+                {"bubblingMouseEvents": true, "color": "#ca2427", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ca2427", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.044948806140522, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_9a41fabe4260e772c833045cacc9ef82 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d75dad81bb31af0ba950768258a1da3c = $(`<div id="html_d75dad81bb31af0ba950768258a1da3c" style="width: 100.0%; height: 100.0%;">     <b>东新街道</b>（河东区）<br>     综合可达性：1.880<br>     菜市场：0.000061<br>     基层医疗：17.589<br>     三甲医院：0.000<br>     公园：13.192     </div>`)[0];
+                popup_9a41fabe4260e772c833045cacc9ef82.setContent(html_d75dad81bb31af0ba950768258a1da3c);
+            
+        
+
+        circle_marker_13dd9a07620ec0fd437bdf401d08eafd.bindPopup(popup_9a41fabe4260e772c833045cacc9ef82)
+        ;
+
+        
+    
+    
+            circle_marker_13dd9a07620ec0fd437bdf401d08eafd.bindTooltip(
+                `<div>
+                     东新街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f86c50a25d594869a627148800a83fc = L.circleMarker(
+                [39.150457, 117.281907],
+                {"bubblingMouseEvents": true, "color": "#a70226", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a70226", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.080873130490173, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_7d94862b58417147f2e5feb5dc9c17ec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_02c2097459bf76b25d31086f0636743c = $(`<div id="html_02c2097459bf76b25d31086f0636743c" style="width: 100.0%; height: 100.0%;">     <b>鲁山道街道</b>（河东区）<br>     综合可达性：0.145<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：14.793     </div>`)[0];
+                popup_7d94862b58417147f2e5feb5dc9c17ec.setContent(html_02c2097459bf76b25d31086f0636743c);
+            
+        
+
+        circle_marker_5f86c50a25d594869a627148800a83fc.bindPopup(popup_7d94862b58417147f2e5feb5dc9c17ec)
+        ;
+
+        
+    
+    
+            circle_marker_5f86c50a25d594869a627148800a83fc.bindTooltip(
+                `<div>
+                     鲁山道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c94b256f3cc280250adf407fbcca7ec3 = L.circleMarker(
+                [39.12135, 117.23687],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.015465903478251, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_a899cfe84c32f1563f9a591c33be2699 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f50dce43ebc37c2907847b9471c64a11 = $(`<div id="html_f50dce43ebc37c2907847b9471c64a11" style="width: 100.0%; height: 100.0%;">     <b>天津铁厂街道</b>（河东区）<br>     综合可达性：0.028<br>     菜市场：0.000000<br>     基层医疗：2.674<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_a899cfe84c32f1563f9a591c33be2699.setContent(html_f50dce43ebc37c2907847b9471c64a11);
+            
+        
+
+        circle_marker_c94b256f3cc280250adf407fbcca7ec3.bindPopup(popup_a899cfe84c32f1563f9a591c33be2699)
+        ;
+
+        
+    
+    
+            circle_marker_c94b256f3cc280250adf407fbcca7ec3.bindTooltip(
+                `<div>
+                     天津铁厂街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2d1be390f15548dcf641400b573531c = L.circleMarker(
+                [39.112227, 117.218748],
+                {"bubblingMouseEvents": true, "color": "#eb5a3a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#eb5a3a", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.383474114364807, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_f8ae554b016c10408dbaec1b10caacb3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_124a189955942899894a7497a88cc146 = $(`<div id="html_124a189955942899894a7497a88cc146" style="width: 100.0%; height: 100.0%;">     <b>大营门街道</b>（河西区）<br>     综合可达性：4.288<br>     菜市场：0.000165<br>     基层医疗：5.117<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_f8ae554b016c10408dbaec1b10caacb3.setContent(html_124a189955942899894a7497a88cc146);
+            
+        
+
+        circle_marker_e2d1be390f15548dcf641400b573531c.bindPopup(popup_f8ae554b016c10408dbaec1b10caacb3)
+        ;
+
+        
+    
+    
+            circle_marker_e2d1be390f15548dcf641400b573531c.bindTooltip(
+                `<div>
+                     大营门街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_748e0ea305a42105a4cdf6b00910cc8b = L.circleMarker(
+                [39.10609, 117.225327],
+                {"bubblingMouseEvents": true, "color": "#d93429", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d93429", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.494492023960566, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_246654b77f99522b7e8ef7a5827bb210 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e5f33e7b1a1f1565532e846a4005fcd = $(`<div id="html_6e5f33e7b1a1f1565532e846a4005fcd" style="width: 100.0%; height: 100.0%;">     <b>下瓦房街道</b>（河西区）<br>     综合可达性：2.689<br>     菜市场：0.000099<br>     基层医疗：7.616<br>     三甲医院：0.000<br>     公园：5.126     </div>`)[0];
+                popup_246654b77f99522b7e8ef7a5827bb210.setContent(html_6e5f33e7b1a1f1565532e846a4005fcd);
+            
+        
+
+        circle_marker_748e0ea305a42105a4cdf6b00910cc8b.bindPopup(popup_246654b77f99522b7e8ef7a5827bb210)
+        ;
+
+        
+    
+    
+            circle_marker_748e0ea305a42105a4cdf6b00910cc8b.bindTooltip(
+                `<div>
+                     下瓦房街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b374e3aead46bc16c349c750ea7e0479 = L.circleMarker(
+                [39.101633, 117.214106],
+                {"bubblingMouseEvents": true, "color": "#ed5f3c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ed5f3c", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.477951222121082, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_7290d8a1804df34d0ef68d066969827a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1fe446e10321824a25b806b1b173a4f7 = $(`<div id="html_1fe446e10321824a25b806b1b173a4f7" style="width: 100.0%; height: 100.0%;">     <b>桃园街道</b>（河西区）<br>     综合可达性：4.458<br>     菜市场：0.000168<br>     基层医疗：6.329<br>     三甲医院：0.000<br>     公园：6.735     </div>`)[0];
+                popup_7290d8a1804df34d0ef68d066969827a.setContent(html_1fe446e10321824a25b806b1b173a4f7);
+            
+        
+
+        circle_marker_b374e3aead46bc16c349c750ea7e0479.bindPopup(popup_7290d8a1804df34d0ef68d066969827a)
+        ;
+
+        
+    
+    
+            circle_marker_b374e3aead46bc16c349c750ea7e0479.bindTooltip(
+                `<div>
+                     桃园街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9e9de3a1ab341b300579928cef1264c = L.circleMarker(
+                [39.098031, 117.221729],
+                {"bubblingMouseEvents": true, "color": "#c62027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c62027", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.9579218349147265, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_8933a94fa72c1591de866505ce0b87d4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1527e210d5209b2be84dfe5f7b10afc3 = $(`<div id="html_1527e210d5209b2be84dfe5f7b10afc3" style="width: 100.0%; height: 100.0%;">     <b>挂甲寺街道</b>（河西区）<br>     综合可达性：1.723<br>     菜市场：0.000063<br>     基层医疗：7.466<br>     三甲医院：0.000<br>     公园：1.608     </div>`)[0];
+                popup_8933a94fa72c1591de866505ce0b87d4.setContent(html_1527e210d5209b2be84dfe5f7b10afc3);
+            
+        
+
+        circle_marker_e9e9de3a1ab341b300579928cef1264c.bindPopup(popup_8933a94fa72c1591de866505ce0b87d4)
+        ;
+
+        
+    
+    
+            circle_marker_e9e9de3a1ab341b300579928cef1264c.bindTooltip(
+                `<div>
+                     挂甲寺街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2b54756801eff6ad1f2f31247aace74 = L.circleMarker(
+                [39.098844, 117.200449],
+                {"bubblingMouseEvents": true, "color": "#b91326", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b91326", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.559013429360308, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_6129990f97b200ab8b858479742ed5f2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f7475505e1a98255d38b841c2633e428 = $(`<div id="html_f7475505e1a98255d38b841c2633e428" style="width: 100.0%; height: 100.0%;">     <b>马场街道</b>（河西区）<br>     综合可达性：1.006<br>     菜市场：0.000031<br>     基层医疗：13.091<br>     三甲医院：0.000<br>     公园：6.617     </div>`)[0];
+                popup_6129990f97b200ab8b858479742ed5f2.setContent(html_f7475505e1a98255d38b841c2633e428);
+            
+        
+
+        circle_marker_b2b54756801eff6ad1f2f31247aace74.bindPopup(popup_6129990f97b200ab8b858479742ed5f2)
+        ;
+
+        
+    
+    
+            circle_marker_b2b54756801eff6ad1f2f31247aace74.bindTooltip(
+                `<div>
+                     马场街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4c5e616a8a83b69a3f790857e740b69 = L.circleMarker(
+                [39.098602, 117.210452],
+                {"bubblingMouseEvents": true, "color": "#d93429", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d93429", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.527711828704126, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_0322074c5a99c177c566a82ba53add5d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bb2a1dfef5835f15c78225e48bb93416 = $(`<div id="html_bb2a1dfef5835f15c78225e48bb93416" style="width: 100.0%; height: 100.0%;">     <b>越秀路街道</b>（河西区）<br>     综合可达性：2.748<br>     菜市场：0.000102<br>     基层医疗：8.578<br>     三甲医院：0.000<br>     公园：3.801     </div>`)[0];
+                popup_0322074c5a99c177c566a82ba53add5d.setContent(html_bb2a1dfef5835f15c78225e48bb93416);
+            
+        
+
+        circle_marker_d4c5e616a8a83b69a3f790857e740b69.bindPopup(popup_0322074c5a99c177c566a82ba53add5d)
+        ;
+
+        
+    
+    
+            circle_marker_d4c5e616a8a83b69a3f790857e740b69.bindTooltip(
+                `<div>
+                     越秀路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cfb62441aa039b069fefbe3e1fb3614 = L.circleMarker(
+                [39.077448, 117.21401],
+                {"bubblingMouseEvents": true, "color": "#d42d27", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d42d27", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.365280948914034, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_5570313b0d7ccc7cc2dac8c5e0b0c7d2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_56dec68a28cc0e89752bf6b23180e533 = $(`<div id="html_56dec68a28cc0e89752bf6b23180e533" style="width: 100.0%; height: 100.0%;">     <b>友谊路街道</b>（河西区）<br>     综合可达性：2.456<br>     菜市场：0.000092<br>     基层医疗：8.671<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_5570313b0d7ccc7cc2dac8c5e0b0c7d2.setContent(html_56dec68a28cc0e89752bf6b23180e533);
+            
+        
+
+        circle_marker_1cfb62441aa039b069fefbe3e1fb3614.bindPopup(popup_5570313b0d7ccc7cc2dac8c5e0b0c7d2)
+        ;
+
+        
+    
+    
+            circle_marker_1cfb62441aa039b069fefbe3e1fb3614.bindTooltip(
+                `<div>
+                     友谊路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d7a092c0794666a3668012cb22ef00cc = L.circleMarker(
+                [39.0902, 117.2065],
+                {"bubblingMouseEvents": true, "color": "#b91326", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b91326", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.554791995811178, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_fd5e7c4551e6e201f6b1fa7414d513ce = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5c9bc5cedb342a8a1e9cbda773289d79 = $(`<div id="html_5c9bc5cedb342a8a1e9cbda773289d79" style="width: 100.0%; height: 100.0%;">     <b>天塔街道</b>（河西区）<br>     综合可达性：0.998<br>     菜市场：0.000033<br>     基层医疗：4.406<br>     三甲医院：0.000<br>     公园：11.005     </div>`)[0];
+                popup_fd5e7c4551e6e201f6b1fa7414d513ce.setContent(html_5c9bc5cedb342a8a1e9cbda773289d79);
+            
+        
+
+        circle_marker_d7a092c0794666a3668012cb22ef00cc.bindPopup(popup_fd5e7c4551e6e201f6b1fa7414d513ce)
+        ;
+
+        
+    
+    
+            circle_marker_d7a092c0794666a3668012cb22ef00cc.bindTooltip(
+                `<div>
+                     天塔街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41cde71418d35dfd4e54f8696a7f8c60 = L.circleMarker(
+                [39.061996, 117.245971],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.028315493168462, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_36c2573e7ba6331d4fc61af3aa540467 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_66b6e6949fa855c7dab119babd351aa6 = $(`<div id="html_66b6e6949fa855c7dab119babd351aa6" style="width: 100.0%; height: 100.0%;">     <b>尖山街道</b>（河西区）<br>     综合可达性：0.051<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：5.179     </div>`)[0];
+                popup_36c2573e7ba6331d4fc61af3aa540467.setContent(html_66b6e6949fa855c7dab119babd351aa6);
+            
+        
+
+        circle_marker_41cde71418d35dfd4e54f8696a7f8c60.bindPopup(popup_36c2573e7ba6331d4fc61af3aa540467)
+        ;
+
+        
+    
+    
+            circle_marker_41cde71418d35dfd4e54f8696a7f8c60.bindTooltip(
+                `<div>
+                     尖山街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92b593945780bb25425b897ea49674ca = L.circleMarker(
+                [39.07254, 117.25523],
+                {"bubblingMouseEvents": true, "color": "#a70226", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a70226", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.095055850075217, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_409145044fe67f7dfaa56d22ae31b7ec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f6f7ebb56a867f264b9f72ec83061668 = $(`<div id="html_f6f7ebb56a867f264b9f72ec83061668" style="width: 100.0%; height: 100.0%;">     <b>陈塘庄街道</b>（河西区）<br>     综合可达性：0.171<br>     菜市场：0.000000<br>     基层医疗：5.686<br>     三甲医院：0.000<br>     公园：11.372     </div>`)[0];
+                popup_409145044fe67f7dfaa56d22ae31b7ec.setContent(html_f6f7ebb56a867f264b9f72ec83061668);
+            
+        
+
+        circle_marker_92b593945780bb25425b897ea49674ca.bindPopup(popup_409145044fe67f7dfaa56d22ae31b7ec)
+        ;
+
+        
+    
+    
+            circle_marker_92b593945780bb25425b897ea49674ca.bindTooltip(
+                `<div>
+                     陈塘庄街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b971d3c5446a4ffb665fd51cfa5cd997 = L.circleMarker(
+                [39.067857, 117.278297],
+                {"bubblingMouseEvents": true, "color": "#a70226", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a70226", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.108579822911047, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_d172bcddda15548b104b8d14f9341f2b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7e62ea1698bce88643f02943ffda5c17 = $(`<div id="html_7e62ea1698bce88643f02943ffda5c17" style="width: 100.0%; height: 100.0%;">     <b>柳林街道</b>（河西区）<br>     综合可达性：0.195<br>     菜市场：0.000000<br>     基层医疗：6.495<br>     三甲医院：0.000<br>     公园：12.990     </div>`)[0];
+                popup_d172bcddda15548b104b8d14f9341f2b.setContent(html_7e62ea1698bce88643f02943ffda5c17);
+            
+        
+
+        circle_marker_b971d3c5446a4ffb665fd51cfa5cd997.bindPopup(popup_d172bcddda15548b104b8d14f9341f2b)
+        ;
+
+        
+    
+    
+            circle_marker_b971d3c5446a4ffb665fd51cfa5cd997.bindTooltip(
+                `<div>
+                     柳林街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec918373d49c8073416182b4c7ba8d19 = L.circleMarker(
+                [39.080911, 117.202735],
+                {"bubblingMouseEvents": true, "color": "#e34933", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e34933", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.9783118765921, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_4b83e04ef984e8bd53c95d88425e53eb = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8b01fd6e192eebb49cfb0b5e5863b42a = $(`<div id="html_8b01fd6e192eebb49cfb0b5e5863b42a" style="width: 100.0%; height: 100.0%;">     <b>东海街道</b>（河西区）<br>     综合可达性：3.559<br>     菜市场：0.000131<br>     基层医疗：14.030<br>     三甲医院：0.000<br>     公园：4.677     </div>`)[0];
+                popup_4b83e04ef984e8bd53c95d88425e53eb.setContent(html_8b01fd6e192eebb49cfb0b5e5863b42a);
+            
+        
+
+        circle_marker_ec918373d49c8073416182b4c7ba8d19.bindPopup(popup_4b83e04ef984e8bd53c95d88425e53eb)
+        ;
+
+        
+    
+    
+            circle_marker_ec918373d49c8073416182b4c7ba8d19.bindTooltip(
+                `<div>
+                     东海街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1152f41bfbcb830c7ee95a0ce91e80a6 = L.circleMarker(
+                [39.06473, 117.21637],
+                {"bubblingMouseEvents": true, "color": "#e24731", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e24731", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.918616008518092, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_1f55c13e9301f0c8e366ba686f1090c4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_61eb9e465d913d637824823218a78a09 = $(`<div id="html_61eb9e465d913d637824823218a78a09" style="width: 100.0%; height: 100.0%;">     <b>梅江街道</b>（河西区）<br>     综合可达性：3.452<br>     菜市场：0.000129<br>     基层医疗：6.339<br>     三甲医院：0.000<br>     公园：6.339     </div>`)[0];
+                popup_1f55c13e9301f0c8e366ba686f1090c4.setContent(html_61eb9e465d913d637824823218a78a09);
+            
+        
+
+        circle_marker_1152f41bfbcb830c7ee95a0ce91e80a6.bindPopup(popup_1f55c13e9301f0c8e366ba686f1090c4)
+        ;
+
+        
+    
+    
+            circle_marker_1152f41bfbcb830c7ee95a0ce91e80a6.bindTooltip(
+                `<div>
+                     梅江街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f79a2a5c86e907670898a8b89894bd45 = L.circleMarker(
+                [39.097629, 117.186372],
+                {"bubblingMouseEvents": true, "color": "#006837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#006837", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_ea09f95b6e312fcea24f3866991d8253 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_18243bc056f921853f0081d3aa046da7 = $(`<div id="html_18243bc056f921853f0081d3aa046da7" style="width: 100.0%; height: 100.0%;">     <b>太湖路街道</b>（河西区）<br>     综合可达性：25.185<br>     菜市场：0.000972<br>     基层医疗：11.562<br>     三甲医院：0.000<br>     公园：6.617     </div>`)[0];
+                popup_ea09f95b6e312fcea24f3866991d8253.setContent(html_18243bc056f921853f0081d3aa046da7);
+            
+        
+
+        circle_marker_f79a2a5c86e907670898a8b89894bd45.bindPopup(popup_ea09f95b6e312fcea24f3866991d8253)
+        ;
+
+        
+    
+    
+            circle_marker_f79a2a5c86e907670898a8b89894bd45.bindTooltip(
+                `<div>
+                     太湖路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2036235c1b5239b7db79668bb07225ad = L.circleMarker(
+                [39.140826, 117.152781],
+                {"bubblingMouseEvents": true, "color": "#f8864f", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f8864f", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.350547020174448, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_1ae795c11a847b9d3e4ace6adfc0cca0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_127ef2900341c9a68fa5bd5d9fc1083a = $(`<div id="html_127ef2900341c9a68fa5bd5d9fc1083a" style="width: 100.0%; height: 100.0%;">     <b>长虹街道</b>（南开区）<br>     综合可达性：6.027<br>     菜市场：0.000230<br>     基层医疗：10.024<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_1ae795c11a847b9d3e4ace6adfc0cca0.setContent(html_127ef2900341c9a68fa5bd5d9fc1083a);
+            
+        
+
+        circle_marker_2036235c1b5239b7db79668bb07225ad.bindPopup(popup_1ae795c11a847b9d3e4ace6adfc0cca0)
+        ;
+
+        
+    
+    
+            circle_marker_2036235c1b5239b7db79668bb07225ad.bindTooltip(
+                `<div>
+                     长虹街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e785458f3ba330403886fc52a2bacce4 = L.circleMarker(
+                [39.142985, 117.175523],
+                {"bubblingMouseEvents": true, "color": "#ec5c3b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec5c3b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.451757376389832, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_20155f95b86d21b4021542361701f706 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_44710acc0149ed7827a9318629bc9a2e = $(`<div id="html_44710acc0149ed7827a9318629bc9a2e" style="width: 100.0%; height: 100.0%;">     <b>鼓楼街道</b>（南开区）<br>     综合可达性：4.411<br>     菜市场：0.000162<br>     基层医疗：24.029<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_20155f95b86d21b4021542361701f706.setContent(html_44710acc0149ed7827a9318629bc9a2e);
+            
+        
+
+        circle_marker_e785458f3ba330403886fc52a2bacce4.bindPopup(popup_20155f95b86d21b4021542361701f706)
+        ;
+
+        
+    
+    
+            circle_marker_e785458f3ba330403886fc52a2bacce4.bindTooltip(
+                `<div>
+                     鼓楼街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e9f40ff8636390265854c2b53c9eaba = L.circleMarker(
+                [39.134716, 117.179756],
+                {"bubblingMouseEvents": true, "color": "#ab0626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ab0626", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.170816841321148, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_a09edc3a33c4cb016804fd625184cfce = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_61dc9cc769a79989941b3a8fd1db01b9 = $(`<div id="html_61dc9cc769a79989941b3a8fd1db01b9" style="width: 100.0%; height: 100.0%;">     <b>兴南街道</b>（南开区）<br>     综合可达性：0.307<br>     菜市场：0.000000<br>     基层医疗：10.218<br>     三甲医院：0.000<br>     公园：20.436     </div>`)[0];
+                popup_a09edc3a33c4cb016804fd625184cfce.setContent(html_61dc9cc769a79989941b3a8fd1db01b9);
+            
+        
+
+        circle_marker_6e9f40ff8636390265854c2b53c9eaba.bindPopup(popup_a09edc3a33c4cb016804fd625184cfce)
+        ;
+
+        
+    
+    
+            circle_marker_6e9f40ff8636390265854c2b53c9eaba.bindTooltip(
+                `<div>
+                     兴南街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_90f7ee0a47663c8df168c79d91329082 = L.circleMarker(
+                [39.135322, 117.160555],
+                {"bubblingMouseEvents": true, "color": "#b50f26", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b50f26", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.466987143599394, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_e85a11f82178ae47e352cb3ab72373e2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8fa4b9a026f1a731f224f80bfba6a63b = $(`<div id="html_8fa4b9a026f1a731f224f80bfba6a63b" style="width: 100.0%; height: 100.0%;">     <b>广开街道</b>（南开区）<br>     综合可达性：0.840<br>     菜市场：0.000031<br>     基层医疗：5.159<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_e85a11f82178ae47e352cb3ab72373e2.setContent(html_8fa4b9a026f1a731f224f80bfba6a63b);
+            
+        
+
+        circle_marker_90f7ee0a47663c8df168c79d91329082.bindPopup(popup_e85a11f82178ae47e352cb3ab72373e2)
+        ;
+
+        
+    
+    
+            circle_marker_90f7ee0a47663c8df168c79d91329082.bindTooltip(
+                `<div>
+                     广开街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0485015b5e9b3049e908d15c6ecda7c5 = L.circleMarker(
+                [39.119041, 117.161478],
+                {"bubblingMouseEvents": true, "color": "#cc2627", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cc2627", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.112132645268621, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_75c3b03494f013940d2a4fb85abb0b91 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f2f65257b646c2418fb23c195bdef369 = $(`<div id="html_f2f65257b646c2418fb23c195bdef369" style="width: 100.0%; height: 100.0%;">     <b>万兴街道</b>（南开区）<br>     综合可达性：2.001<br>     菜市场：0.000070<br>     基层医疗：0.000<br>     三甲医院：4.816<br>     公园：0.000     </div>`)[0];
+                popup_75c3b03494f013940d2a4fb85abb0b91.setContent(html_f2f65257b646c2418fb23c195bdef369);
+            
+        
+
+        circle_marker_0485015b5e9b3049e908d15c6ecda7c5.bindPopup(popup_75c3b03494f013940d2a4fb85abb0b91)
+        ;
+
+        
+    
+    
+            circle_marker_0485015b5e9b3049e908d15c6ecda7c5.bindTooltip(
+                `<div>
+                     万兴街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14c1604e46e4548aefb2e0ece23a7a80 = L.circleMarker(
+                [39.112805, 117.166075],
+                {"bubblingMouseEvents": true, "color": "#d62f27", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62f27", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.41295632030766, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_ebd972274c1a6e5b0c7e1652b320fa5e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3b4390853aebf3d8e8fef65cfab8432f = $(`<div id="html_3b4390853aebf3d8e8fef65cfab8432f" style="width: 100.0%; height: 100.0%;">     <b>学府街道</b>（南开区）<br>     综合可达性：2.542<br>     菜市场：0.000096<br>     基层医疗：5.830<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_ebd972274c1a6e5b0c7e1652b320fa5e.setContent(html_3b4390853aebf3d8e8fef65cfab8432f);
+            
+        
+
+        circle_marker_14c1604e46e4548aefb2e0ece23a7a80.bindPopup(popup_ebd972274c1a6e5b0c7e1652b320fa5e)
+        ;
+
+        
+    
+    
+            circle_marker_14c1604e46e4548aefb2e0ece23a7a80.bindTooltip(
+                `<div>
+                     学府街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39a9b4655f84f5a4221cb959c6c012a6 = L.circleMarker(
+                [39.116438, 117.140292],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.054031617857801, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_032e57635f2abea2d0241b87cf128b43 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f01485445567a624b5be471d6dd67485 = $(`<div id="html_f01485445567a624b5be471d6dd67485" style="width: 100.0%; height: 100.0%;">     <b>向阳路街道</b>（南开区）<br>     综合可达性：0.097<br>     菜市场：0.000000<br>     基层医疗：4.803<br>     三甲医院：0.000<br>     公园：4.803     </div>`)[0];
+                popup_032e57635f2abea2d0241b87cf128b43.setContent(html_f01485445567a624b5be471d6dd67485);
+            
+        
+
+        circle_marker_39a9b4655f84f5a4221cb959c6c012a6.bindPopup(popup_032e57635f2abea2d0241b87cf128b43)
+        ;
+
+        
+    
+    
+            circle_marker_39a9b4655f84f5a4221cb959c6c012a6.bindTooltip(
+                `<div>
+                     向阳路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f8415aaf4a70218b91cc9fe740f0b90 = L.circleMarker(
+                [39.126658, 117.146757],
+                {"bubblingMouseEvents": true, "color": "#e65036", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e65036", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.164407479855562, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_7cda0a78788440e91bbdede355730b6a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_19bf996220d1477f3c4c500291e4bfdb = $(`<div id="html_19bf996220d1477f3c4c500291e4bfdb" style="width: 100.0%; height: 100.0%;">     <b>嘉陵道街道</b>（南开区）<br>     综合可达性：3.894<br>     菜市场：0.000150<br>     基层医疗：4.311<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_7cda0a78788440e91bbdede355730b6a.setContent(html_19bf996220d1477f3c4c500291e4bfdb);
+            
+        
+
+        circle_marker_0f8415aaf4a70218b91cc9fe740f0b90.bindPopup(popup_7cda0a78788440e91bbdede355730b6a)
+        ;
+
+        
+    
+    
+            circle_marker_0f8415aaf4a70218b91cc9fe740f0b90.bindTooltip(
+                `<div>
+                     嘉陵道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1c2d26b3f81d7ef56cee29839561d7b = L.circleMarker(
+                [39.100575, 117.147329],
+                {"bubblingMouseEvents": true, "color": "#ec5c3b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec5c3b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.432342481039761, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_b8512daff881a03b65228dccc1b0e2a5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fda2737bcdb72b155a61a8a15906cd16 = $(`<div id="html_fda2737bcdb72b155a61a8a15906cd16" style="width: 100.0%; height: 100.0%;">     <b>王顶堤街道</b>（南开区）<br>     综合可达性：4.376<br>     菜市场：0.000156<br>     基层医疗：9.925<br>     三甲医院：4.962<br>     公园：4.962     </div>`)[0];
+                popup_b8512daff881a03b65228dccc1b0e2a5.setContent(html_fda2737bcdb72b155a61a8a15906cd16);
+            
+        
+
+        circle_marker_d1c2d26b3f81d7ef56cee29839561d7b.bindPopup(popup_b8512daff881a03b65228dccc1b0e2a5)
+        ;
+
+        
+    
+    
+            circle_marker_d1c2d26b3f81d7ef56cee29839561d7b.bindTooltip(
+                `<div>
+                     王顶堤街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb48f9c05e3083618c589ac77eb29f82 = L.circleMarker(
+                [39.095794, 117.1655],
+                {"bubblingMouseEvents": true, "color": "#a90426", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a90426", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.120140764610195, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_289ecb96cea7a350f794761166c81ca8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5fce33214f640578ae7981e9016b6c63 = $(`<div id="html_5fce33214f640578ae7981e9016b6c63" style="width: 100.0%; height: 100.0%;">     <b>水上公园街道</b>（南开区）<br>     综合可达性：0.216<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：21.976     </div>`)[0];
+                popup_289ecb96cea7a350f794761166c81ca8.setContent(html_5fce33214f640578ae7981e9016b6c63);
+            
+        
+
+        circle_marker_eb48f9c05e3083618c589ac77eb29f82.bindPopup(popup_289ecb96cea7a350f794761166c81ca8)
+        ;
+
+        
+    
+    
+            circle_marker_eb48f9c05e3083618c589ac77eb29f82.bindTooltip(
+                `<div>
+                     水上公园街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8c907141e172c3e03f56af67c0d68d8 = L.circleMarker(
+                [39.067965, 117.177848],
+                {"bubblingMouseEvents": true, "color": "#cc2627", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cc2627", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.11798415783555, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_2b0a9be3577aaf35889e459cd3e64fb2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cb42246874bf7d69d08baf0272508bc7 = $(`<div id="html_cb42246874bf7d69d08baf0272508bc7" style="width: 100.0%; height: 100.0%;">     <b>体育中心街道</b>（南开区）<br>     综合可达性：2.011<br>     菜市场：0.000076<br>     基层医疗：5.565<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_2b0a9be3577aaf35889e459cd3e64fb2.setContent(html_cb42246874bf7d69d08baf0272508bc7);
+            
+        
+
+        circle_marker_d8c907141e172c3e03f56af67c0d68d8.bindPopup(popup_2b0a9be3577aaf35889e459cd3e64fb2)
+        ;
+
+        
+    
+    
+            circle_marker_d8c907141e172c3e03f56af67c0d68d8.bindTooltip(
+                `<div>
+                     体育中心街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9698030e372b693b5134d18157a15666 = L.circleMarker(
+                [39.085784, 117.126661],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_a0740f130c845c051922b2c044a927d6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c7370ae2eb4b25800560b12af968c5df = $(`<div id="html_c7370ae2eb4b25800560b12af968c5df" style="width: 100.0%; height: 100.0%;">     <b>华苑街道</b>（南开区）<br>     综合可达性：0.000<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_a0740f130c845c051922b2c044a927d6.setContent(html_c7370ae2eb4b25800560b12af968c5df);
+            
+        
+
+        circle_marker_9698030e372b693b5134d18157a15666.bindPopup(popup_a0740f130c845c051922b2c044a927d6)
+        ;
+
+        
+    
+    
+            circle_marker_9698030e372b693b5134d18157a15666.bindTooltip(
+                `<div>
+                     华苑街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7da864259e8987af0b270f028f94714 = L.circleMarker(
+                [39.148133, 117.201089],
+                {"bubblingMouseEvents": true, "color": "#b50f26", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b50f26", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4562521633457965, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_aa6b32fc05c970460274680d5f76e70f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c8abf9d45361fa766f4ab64fc0d16ea0 = $(`<div id="html_c8abf9d45361fa766f4ab64fc0d16ea0" style="width: 100.0%; height: 100.0%;">     <b>光复道街道</b>（河北区）<br>     综合可达性：0.821<br>     菜市场：0.000030<br>     基层医疗：5.356<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_aa6b32fc05c970460274680d5f76e70f.setContent(html_c8abf9d45361fa766f4ab64fc0d16ea0);
+            
+        
+
+        circle_marker_a7da864259e8987af0b270f028f94714.bindPopup(popup_aa6b32fc05c970460274680d5f76e70f)
+        ;
+
+        
+    
+    
+            circle_marker_a7da864259e8987af0b270f028f94714.bindTooltip(
+                `<div>
+                     光复道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ab903e01abe83c9d46df4c8db111994 = L.circleMarker(
+                [39.155178, 117.203372],
+                {"bubblingMouseEvents": true, "color": "#f16640", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f16640", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.650072157591651, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_59f3189cc4b0b0bd47d216bcaf7a45d3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_76fbf4d92592aca73da2dfa7548c75af = $(`<div id="html_76fbf4d92592aca73da2dfa7548c75af" style="width: 100.0%; height: 100.0%;">     <b>望海楼街道</b>（河北区）<br>     综合可达性：4.767<br>     菜市场：0.000182<br>     基层医疗：4.530<br>     三甲医院：0.000<br>     公园：4.530     </div>`)[0];
+                popup_59f3189cc4b0b0bd47d216bcaf7a45d3.setContent(html_76fbf4d92592aca73da2dfa7548c75af);
+            
+        
+
+        circle_marker_7ab903e01abe83c9d46df4c8db111994.bindPopup(popup_59f3189cc4b0b0bd47d216bcaf7a45d3)
+        ;
+
+        
+    
+    
+            circle_marker_7ab903e01abe83c9d46df4c8db111994.bindTooltip(
+                `<div>
+                     望海楼街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_570de89566bd1560b3c96d7720f6d720 = L.circleMarker(
+                [39.158445, 117.195351],
+                {"bubblingMouseEvents": true, "color": "#db382b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#db382b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.588122027915755, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_b41b94a1d1c89db60cbafb49cfa74c2b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fefeb76e438e5dde7887489d41fa023b = $(`<div id="html_fefeb76e438e5dde7887489d41fa023b" style="width: 100.0%; height: 100.0%;">     <b>鸿顺里街道</b>（河北区）<br>     综合可达性：2.857<br>     菜市场：0.000106<br>     基层医疗：2.187<br>     三甲医院：2.187<br>     公园：2.187     </div>`)[0];
+                popup_b41b94a1d1c89db60cbafb49cfa74c2b.setContent(html_fefeb76e438e5dde7887489d41fa023b);
+            
+        
+
+        circle_marker_570de89566bd1560b3c96d7720f6d720.bindPopup(popup_b41b94a1d1c89db60cbafb49cfa74c2b)
+        ;
+
+        
+    
+    
+            circle_marker_570de89566bd1560b3c96d7720f6d720.bindTooltip(
+                `<div>
+                     鸿顺里街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81cbbda8de31510c38b545b4a2cb88db = L.circleMarker(
+                [39.150034, 117.235127],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_2105a64164e0500e0fb2b23d7c1cb34f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c0cd285a5fbf406dba16dc4e2900f3b7 = $(`<div id="html_c0cd285a5fbf406dba16dc4e2900f3b7" style="width: 100.0%; height: 100.0%;">     <b>新开河街道</b>（河北区）<br>     综合可达性：0.000<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_2105a64164e0500e0fb2b23d7c1cb34f.setContent(html_c0cd285a5fbf406dba16dc4e2900f3b7);
+            
+        
+
+        circle_marker_81cbbda8de31510c38b545b4a2cb88db.bindPopup(popup_2105a64164e0500e0fb2b23d7c1cb34f)
+        ;
+
+        
+    
+    
+            circle_marker_81cbbda8de31510c38b545b4a2cb88db.bindTooltip(
+                `<div>
+                     新开河街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6cef8b43727162b5b2974096ec8c6a0b = L.circleMarker(
+                [39.189008, 117.203684],
+                {"bubblingMouseEvents": true, "color": "#a70226", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a70226", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0897649517171315, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_ed79483094b99d1bc3d442cd7c6c6b4e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_90f3a8ffe90f2c2bb43ba79bb35629b1 = $(`<div id="html_90f3a8ffe90f2c2bb43ba79bb35629b1" style="width: 100.0%; height: 100.0%;">     <b>铁东路街道</b>（河北区）<br>     综合可达性：0.161<br>     菜市场：0.000000<br>     基层医疗：5.370<br>     三甲医院：0.000<br>     公园：10.739     </div>`)[0];
+                popup_ed79483094b99d1bc3d442cd7c6c6b4e.setContent(html_90f3a8ffe90f2c2bb43ba79bb35629b1);
+            
+        
+
+        circle_marker_6cef8b43727162b5b2974096ec8c6a0b.bindPopup(popup_ed79483094b99d1bc3d442cd7c6c6b4e)
+        ;
+
+        
+    
+    
+            circle_marker_6cef8b43727162b5b2974096ec8c6a0b.bindTooltip(
+                `<div>
+                     铁东路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af07a17101bfe8fae3381267e9747037 = L.circleMarker(
+                [39.171071, 117.230074],
+                {"bubblingMouseEvents": true, "color": "#db382b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#db382b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5881447705573, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_69ca05f99ecbbd7beeff511ecf43741a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a24b67b8f2918e4259947c91142b8d31 = $(`<div id="html_a24b67b8f2918e4259947c91142b8d31" style="width: 100.0%; height: 100.0%;">     <b>建昌道街道</b>（河北区）<br>     综合可达性：2.857<br>     菜市场：0.000107<br>     基层医疗：5.496<br>     三甲医院：0.000<br>     公园：5.496     </div>`)[0];
+                popup_69ca05f99ecbbd7beeff511ecf43741a.setContent(html_a24b67b8f2918e4259947c91142b8d31);
+            
+        
+
+        circle_marker_af07a17101bfe8fae3381267e9747037.bindPopup(popup_69ca05f99ecbbd7beeff511ecf43741a)
+        ;
+
+        
+    
+    
+            circle_marker_af07a17101bfe8fae3381267e9747037.bindTooltip(
+                `<div>
+                     建昌道街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_79e585e66524618d437e1cb589298c22 = L.circleMarker(
+                [39.161467, 117.218621],
+                {"bubblingMouseEvents": true, "color": "#ce2827", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ce2827", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.201690128265886, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_5024057349d04ca0660cd564432cbee0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9007dd1446606007ebcda8869cff4ad7 = $(`<div id="html_9007dd1446606007ebcda8869cff4ad7" style="width: 100.0%; height: 100.0%;">     <b>宁园街道</b>（河北区）<br>     综合可达性：2.162<br>     菜市场：0.000078<br>     基层医疗：10.142<br>     三甲医院：0.000<br>     公园：5.071     </div>`)[0];
+                popup_5024057349d04ca0660cd564432cbee0.setContent(html_9007dd1446606007ebcda8869cff4ad7);
+            
+        
+
+        circle_marker_79e585e66524618d437e1cb589298c22.bindPopup(popup_5024057349d04ca0660cd564432cbee0)
+        ;
+
+        
+    
+    
+            circle_marker_79e585e66524618d437e1cb589298c22.bindTooltip(
+                `<div>
+                     宁园街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fbc3814b46ca37b5d75ebc7d068190a = L.circleMarker(
+                [39.154349, 117.219871],
+                {"bubblingMouseEvents": true, "color": "#e24731", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e24731", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.920283865385916, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_5e5858ff40119efb6dba1703378fe871 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2e5f92fa8dbf6cbd149dd5f5148a19a5 = $(`<div id="html_2e5f92fa8dbf6cbd149dd5f5148a19a5" style="width: 100.0%; height: 100.0%;">     <b>王串场街道</b>（河北区）<br>     综合可达性：3.455<br>     菜市场：0.000131<br>     基层医疗：4.320<br>     三甲医院：0.000<br>     公园：4.320     </div>`)[0];
+                popup_5e5858ff40119efb6dba1703378fe871.setContent(html_2e5f92fa8dbf6cbd149dd5f5148a19a5);
+            
+        
+
+        circle_marker_9fbc3814b46ca37b5d75ebc7d068190a.bindPopup(popup_5e5858ff40119efb6dba1703378fe871)
+        ;
+
+        
+    
+    
+            circle_marker_9fbc3814b46ca37b5d75ebc7d068190a.bindTooltip(
+                `<div>
+                     王串场街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2537c1b362a3ff19050b7bad4e9ca63a = L.circleMarker(
+                [39.164028, 117.188403],
+                {"bubblingMouseEvents": true, "color": "#a90426", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a90426", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.124055443986534, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_f37b2e47bd355543ec1061ef8a9e3c3a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c7507956520809d9f6ba4f889b65954c = $(`<div id="html_c7507956520809d9f6ba4f889b65954c" style="width: 100.0%; height: 100.0%;">     <b>江都路街道</b>（河北区）<br>     综合可达性：0.223<br>     菜市场：0.000000<br>     基层医疗：2.187<br>     三甲医院：2.187<br>     公园：10.621     </div>`)[0];
+                popup_f37b2e47bd355543ec1061ef8a9e3c3a.setContent(html_c7507956520809d9f6ba4f889b65954c);
+            
+        
+
+        circle_marker_2537c1b362a3ff19050b7bad4e9ca63a.bindPopup(popup_f37b2e47bd355543ec1061ef8a9e3c3a)
+        ;
+
+        
+    
+    
+            circle_marker_2537c1b362a3ff19050b7bad4e9ca63a.bindTooltip(
+                `<div>
+                     江都路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2895e2c976bca4a27899b47d8b8df59f = L.circleMarker(
+                [39.164044, 117.246644],
+                {"bubblingMouseEvents": true, "color": "#c82227", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c82227", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.02984389102345, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_895b4fa0022e7b8adac28c1dbba30c8a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b2392eb5414c779022c56dc6a490ec79 = $(`<div id="html_b2392eb5414c779022c56dc6a490ec79" style="width: 100.0%; height: 100.0%;">     <b>月牙河街道</b>（河北区）<br>     综合可达性：1.853<br>     菜市场：0.000061<br>     基层医疗：20.401<br>     三甲医院：0.000<br>     公园：8.160     </div>`)[0];
+                popup_895b4fa0022e7b8adac28c1dbba30c8a.setContent(html_b2392eb5414c779022c56dc6a490ec79);
+            
+        
+
+        circle_marker_2895e2c976bca4a27899b47d8b8df59f.bindPopup(popup_895b4fa0022e7b8adac28c1dbba30c8a)
+        ;
+
+        
+    
+    
+            circle_marker_2895e2c976bca4a27899b47d8b8df59f.bindTooltip(
+                `<div>
+                     月牙河街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc8687bf206dec1b13a45d9aca5b7b62 = L.circleMarker(
+                [39.171055, 117.150505],
+                {"bubblingMouseEvents": true, "color": "#ec5c3b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec5c3b", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.425471745331532, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_32180eb1908c61bc119caac2f65ac8f8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ea7f571591b6aa6f6fc357598225770c = $(`<div id="html_ea7f571591b6aa6f6fc357598225770c" style="width: 100.0%; height: 100.0%;">     <b>西于庄街道</b>（红桥区）<br>     综合可达性：4.363<br>     菜市场：0.000163<br>     基层医疗：11.971<br>     三甲医院：0.000<br>     公园：4.776     </div>`)[0];
+                popup_32180eb1908c61bc119caac2f65ac8f8.setContent(html_ea7f571591b6aa6f6fc357598225770c);
+            
+        
+
+        circle_marker_dc8687bf206dec1b13a45d9aca5b7b62.bindPopup(popup_32180eb1908c61bc119caac2f65ac8f8)
+        ;
+
+        
+    
+    
+            circle_marker_dc8687bf206dec1b13a45d9aca5b7b62.bindTooltip(
+                `<div>
+                     西于庄街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab804024e2b184da28a933a6834e5fab = L.circleMarker(
+                [39.194909, 117.130096],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_fbac6cfab2c40d265e80b36b9e28ab30 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1515d258561d84531b896520f6a63b5c = $(`<div id="html_1515d258561d84531b896520f6a63b5c" style="width: 100.0%; height: 100.0%;">     <b>双环村街道</b>（红桥区）<br>     综合可达性：0.000<br>     菜市场：0.000000<br>     基层医疗：0.000<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_fbac6cfab2c40d265e80b36b9e28ab30.setContent(html_1515d258561d84531b896520f6a63b5c);
+            
+        
+
+        circle_marker_ab804024e2b184da28a933a6834e5fab.bindPopup(popup_fbac6cfab2c40d265e80b36b9e28ab30)
+        ;
+
+        
+    
+    
+            circle_marker_ab804024e2b184da28a933a6834e5fab.bindTooltip(
+                `<div>
+                     双环村街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_849615e2e5fba62d4ac55e2f71fb478e = L.circleMarker(
+                [39.183187, 117.142384],
+                {"bubblingMouseEvents": true, "color": "#e24731", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e24731", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.96135173586376, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_2e90beec4d994982edfa13d03b9a38dc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a2e5bf048b9b4035d60d40bf4df2ef25 = $(`<div id="html_a2e5bf048b9b4035d60d40bf4df2ef25" style="width: 100.0%; height: 100.0%;">     <b>咸阳北路街道</b>（红桥区）<br>     综合可达性：3.528<br>     菜市场：0.000135<br>     基层医疗：4.300<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_2e90beec4d994982edfa13d03b9a38dc.setContent(html_a2e5bf048b9b4035d60d40bf4df2ef25);
+            
+        
+
+        circle_marker_849615e2e5fba62d4ac55e2f71fb478e.bindPopup(popup_2e90beec4d994982edfa13d03b9a38dc)
+        ;
+
+        
+    
+    
+            circle_marker_849615e2e5fba62d4ac55e2f71fb478e.bindTooltip(
+                `<div>
+                     咸阳北路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a581b36bef77e9421d96d55284c3ee0 = L.circleMarker(
+                [39.174484, 117.164388],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.042317113604045, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_c1cb0bbff0cf168542dae9ec0f405d90 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bf59e8bd2e034aa9ca48af80f4b8916c = $(`<div id="html_bf59e8bd2e034aa9ca48af80f4b8916c" style="width: 100.0%; height: 100.0%;">     <b>丁字沽街道</b>（红桥区）<br>     综合可达性：0.076<br>     菜市场：0.000000<br>     基层医疗：7.317<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_c1cb0bbff0cf168542dae9ec0f405d90.setContent(html_bf59e8bd2e034aa9ca48af80f4b8916c);
+            
+        
+
+        circle_marker_8a581b36bef77e9421d96d55284c3ee0.bindPopup(popup_c1cb0bbff0cf168542dae9ec0f405d90)
+        ;
+
+        
+    
+    
+            circle_marker_8a581b36bef77e9421d96d55284c3ee0.bindTooltip(
+                `<div>
+                     丁字沽街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b5d8abdbf1dfe0f0e400bd5c90abe5b = L.circleMarker(
+                [39.161435, 117.141598],
+                {"bubblingMouseEvents": true, "color": "#a90426", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a90426", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.133226639477797, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_4e281435e6f2c1114b7e61d41ee43c15 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_69bc68939a0f759edc2c64368c0a3fee = $(`<div id="html_69bc68939a0f759edc2c64368c0a3fee" style="width: 100.0%; height: 100.0%;">     <b>西沽街道</b>（红桥区）<br>     综合可达性：0.240<br>     菜市场：0.000000<br>     基层医疗：23.036<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_4e281435e6f2c1114b7e61d41ee43c15.setContent(html_69bc68939a0f759edc2c64368c0a3fee);
+            
+        
+
+        circle_marker_0b5d8abdbf1dfe0f0e400bd5c90abe5b.bindPopup(popup_4e281435e6f2c1114b7e61d41ee43c15)
+        ;
+
+        
+    
+    
+            circle_marker_0b5d8abdbf1dfe0f0e400bd5c90abe5b.bindTooltip(
+                `<div>
+                     西沽街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_422ef9f7e181265311560f581bc95163 = L.circleMarker(
+                [39.154397, 117.170963],
+                {"bubblingMouseEvents": true, "color": "#fba35c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba35c", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.956130188515385, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_2990d3eb82581c491b5ea58cea2eb6e1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a43619221ec18a553e9945406f4ebfa4 = $(`<div id="html_a43619221ec18a553e9945406f4ebfa4" style="width: 100.0%; height: 100.0%;">     <b>三条石街道</b>（红桥区）<br>     综合可达性：7.117<br>     菜市场：0.000272<br>     基层医疗：12.145<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_2990d3eb82581c491b5ea58cea2eb6e1.setContent(html_a43619221ec18a553e9945406f4ebfa4);
+            
+        
+
+        circle_marker_422ef9f7e181265311560f581bc95163.bindPopup(popup_2990d3eb82581c491b5ea58cea2eb6e1)
+        ;
+
+        
+    
+    
+            circle_marker_422ef9f7e181265311560f581bc95163.bindTooltip(
+                `<div>
+                     三条石街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a47b207f2c0e2c808ae9014f31e8401e = L.circleMarker(
+                [39.152377, 117.147153],
+                {"bubblingMouseEvents": true, "color": "#c41e27", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c41e27", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.903688925941768, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_e88331cc82e846957c8ebbd5c6445473 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9ea58dbac8198c06dc08026299ca0224 = $(`<div id="html_9ea58dbac8198c06dc08026299ca0224" style="width: 100.0%; height: 100.0%;">     <b>邵公庄街道</b>（红桥区）<br>     综合可达性：1.626<br>     菜市场：0.000046<br>     基层医疗：6.862<br>     三甲医院：4.468<br>     公园：17.871     </div>`)[0];
+                popup_e88331cc82e846957c8ebbd5c6445473.setContent(html_9ea58dbac8198c06dc08026299ca0224);
+            
+        
+
+        circle_marker_a47b207f2c0e2c808ae9014f31e8401e.bindPopup(popup_e88331cc82e846957c8ebbd5c6445473)
+        ;
+
+        
+    
+    
+            circle_marker_a47b207f2c0e2c808ae9014f31e8401e.bindTooltip(
+                `<div>
+                     邵公庄街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a12362703b312169fc7f4c70c561953a = L.circleMarker(
+                [39.151818, 117.164267],
+                {"bubblingMouseEvents": true, "color": "#ce2827", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ce2827", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.201624707431908, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_caf90b0d378b7d8b7da4d5505fdea228 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eb2b16d4d52df60dd310383482b3c8c9 = $(`<div id="html_eb2b16d4d52df60dd310383482b3c8c9" style="width: 100.0%; height: 100.0%;">     <b>芥园街道</b>（红桥区）<br>     综合可达性：2.162<br>     菜市场：0.000081<br>     基层医疗：7.286<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_caf90b0d378b7d8b7da4d5505fdea228.setContent(html_eb2b16d4d52df60dd310383482b3c8c9);
+            
+        
+
+        circle_marker_a12362703b312169fc7f4c70c561953a.bindPopup(popup_caf90b0d378b7d8b7da4d5505fdea228)
+        ;
+
+        
+    
+    
+            circle_marker_a12362703b312169fc7f4c70c561953a.bindTooltip(
+                `<div>
+                     芥园街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_772f19e87c4e96953199932eb21ff319 = L.circleMarker(
+                [39.144262, 117.158503],
+                {"bubblingMouseEvents": true, "color": "#f36b42", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f36b42", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.782693775146097, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_444d8ae00bff7422020f610652da1a92 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_633e4931a2da52f904082b3037075abf = $(`<div id="html_633e4931a2da52f904082b3037075abf" style="width: 100.0%; height: 100.0%;">     <b>铃铛阁街道</b>（红桥区）<br>     综合可达性：5.006<br>     菜市场：0.000184<br>     基层医疗：21.081<br>     三甲医院：0.000<br>     公园：4.673     </div>`)[0];
+                popup_444d8ae00bff7422020f610652da1a92.setContent(html_633e4931a2da52f904082b3037075abf);
+            
+        
+
+        circle_marker_772f19e87c4e96953199932eb21ff319.bindPopup(popup_444d8ae00bff7422020f610652da1a92)
+        ;
+
+        
+    
+    
+            circle_marker_772f19e87c4e96953199932eb21ff319.bindTooltip(
+                `<div>
+                     铃铛阁街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99992a3e0dd3f80e9a2541457b1f4d65 = L.circleMarker(
+                [39.159922, 117.112277],
+                {"bubblingMouseEvents": true, "color": "#a50026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a50026", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.03318637712455, "stroke": true, "weight": 3}
+            ).addTo(feature_group_095fcc60a7aad0d96a38a88ccff66775);
+        
+    
+        var popup_80ebf929a8f6fb1fd2593aaa02e32130 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3b438bdc8bea663e9327f4c34f9ffda7 = $(`<div id="html_3b438bdc8bea663e9327f4c34f9ffda7" style="width: 100.0%; height: 100.0%;">     <b>和苑街道</b>（红桥区）<br>     综合可达性：0.060<br>     菜市场：0.000000<br>     基层医疗：5.738<br>     三甲医院：0.000<br>     公园：0.000     </div>`)[0];
+                popup_80ebf929a8f6fb1fd2593aaa02e32130.setContent(html_3b438bdc8bea663e9327f4c34f9ffda7);
+            
+        
+
+        circle_marker_99992a3e0dd3f80e9a2541457b1f4d65.bindPopup(popup_80ebf929a8f6fb1fd2593aaa02e32130)
+        ;
+
+        
+    
+    
+            circle_marker_99992a3e0dd3f80e9a2541457b1f4d65.bindTooltip(
+                `<div>
+                     和苑街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_095fcc60a7aad0d96a38a88ccff66775.addTo(map_b8af85bcbaeb458e625e19488a341b82);
+        
+    
+            var feature_group_4086a465d7073fe4197ad87aa1e26583 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_779bf80dfd54f21ff9ff5dc65def4872 = L.circleMarker(
+                [39.124809, 117.198688],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_c72a21f0ebfe913e39dd9b445fd84e54 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b22542437a9efc66ffd23a1e229903b3 = $(`<div id="html_b22542437a9efc66ffd23a1e229903b3" style="width: 100.0%; height: 100.0%;">     <b>劝业场街道</b>（和平区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_c72a21f0ebfe913e39dd9b445fd84e54.setContent(html_b22542437a9efc66ffd23a1e229903b3);
+            
+        
+
+        circle_marker_779bf80dfd54f21ff9ff5dc65def4872.bindPopup(popup_c72a21f0ebfe913e39dd9b445fd84e54)
+        ;
+
+        
+    
+    
+            circle_marker_779bf80dfd54f21ff9ff5dc65def4872.bindTooltip(
+                `<div>
+                     劝业场街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56994b1820236d9952bbfed9bb663476 = L.circleMarker(
+                [39.118254, 117.216616],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_8b44f59e2c0e1935a10119bf016b4df4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_17272c4ee7ff2630efdafc0d589a0d87 = $(`<div id="html_17272c4ee7ff2630efdafc0d589a0d87" style="width: 100.0%; height: 100.0%;">     <b>小白楼街道</b>（和平区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_8b44f59e2c0e1935a10119bf016b4df4.setContent(html_17272c4ee7ff2630efdafc0d589a0d87);
+            
+        
+
+        circle_marker_56994b1820236d9952bbfed9bb663476.bindPopup(popup_8b44f59e2c0e1935a10119bf016b4df4)
+        ;
+
+        
+    
+    
+            circle_marker_56994b1820236d9952bbfed9bb663476.bindTooltip(
+                `<div>
+                     小白楼街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f19e06174fb1ea27fde7b5117270a6e = L.circleMarker(
+                [39.117764, 117.197654],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_5e443464fbd1792bf1f511df54a0e71d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_416b91d03bba84a3339e48278ba0d2b6 = $(`<div id="html_416b91d03bba84a3339e48278ba0d2b6" style="width: 100.0%; height: 100.0%;">     <b>五大道街道</b>（和平区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_5e443464fbd1792bf1f511df54a0e71d.setContent(html_416b91d03bba84a3339e48278ba0d2b6);
+            
+        
+
+        circle_marker_4f19e06174fb1ea27fde7b5117270a6e.bindPopup(popup_5e443464fbd1792bf1f511df54a0e71d)
+        ;
+
+        
+    
+    
+            circle_marker_4f19e06174fb1ea27fde7b5117270a6e.bindTooltip(
+                `<div>
+                     五大道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b4e5beb5bfc02adf75a734018324148 = L.circleMarker(
+                [39.129289, 117.206937],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_393d790df29a61bee197792b0bc3db9a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_53e9e50970b99585b6409158a5d8c810 = $(`<div id="html_53e9e50970b99585b6409158a5d8c810" style="width: 100.0%; height: 100.0%;">     <b>新兴街道</b>（和平区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_393d790df29a61bee197792b0bc3db9a.setContent(html_53e9e50970b99585b6409158a5d8c810);
+            
+        
+
+        circle_marker_9b4e5beb5bfc02adf75a734018324148.bindPopup(popup_393d790df29a61bee197792b0bc3db9a)
+        ;
+
+        
+    
+    
+            circle_marker_9b4e5beb5bfc02adf75a734018324148.bindTooltip(
+                `<div>
+                     新兴街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf6a4d94e4a2bea26a2f8d30dbf662c8 = L.circleMarker(
+                [39.115917, 117.191496],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_28d38251d5fe0893e4c914970c0cc8e7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9df0c714ffd528650bf910f7a23ec64e = $(`<div id="html_9df0c714ffd528650bf910f7a23ec64e" style="width: 100.0%; height: 100.0%;">     <b>南营门街道</b>（和平区）<br>     LISA类型：<b>HH</b>     </div>`)[0];
+                popup_28d38251d5fe0893e4c914970c0cc8e7.setContent(html_9df0c714ffd528650bf910f7a23ec64e);
+            
+        
+
+        circle_marker_bf6a4d94e4a2bea26a2f8d30dbf662c8.bindPopup(popup_28d38251d5fe0893e4c914970c0cc8e7)
+        ;
+
+        
+    
+    
+            circle_marker_bf6a4d94e4a2bea26a2f8d30dbf662c8.bindTooltip(
+                `<div>
+                     南营门街道 [HH]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0bd20bda2d823dc3ff8733fa35fa651 = L.circleMarker(
+                [39.130638, 117.192154],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_373a94543ff19763ad4cbeead0dadf3b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5a2c1b385ff405d629ccc73258737847 = $(`<div id="html_5a2c1b385ff405d629ccc73258737847" style="width: 100.0%; height: 100.0%;">     <b>南市街道</b>（和平区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_373a94543ff19763ad4cbeead0dadf3b.setContent(html_5a2c1b385ff405d629ccc73258737847);
+            
+        
+
+        circle_marker_a0bd20bda2d823dc3ff8733fa35fa651.bindPopup(popup_373a94543ff19763ad4cbeead0dadf3b)
+        ;
+
+        
+    
+    
+            circle_marker_a0bd20bda2d823dc3ff8733fa35fa651.bindTooltip(
+                `<div>
+                     南市街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4bff7e7b829ae8241a198b8923650e1e = L.circleMarker(
+                [39.122217, 117.2285],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_9276167390d87139b83f842631b0d87c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bbd020ae15d2963a0be5146ec5b8c63a = $(`<div id="html_bbd020ae15d2963a0be5146ec5b8c63a" style="width: 100.0%; height: 100.0%;">     <b>大王庄街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_9276167390d87139b83f842631b0d87c.setContent(html_bbd020ae15d2963a0be5146ec5b8c63a);
+            
+        
+
+        circle_marker_4bff7e7b829ae8241a198b8923650e1e.bindPopup(popup_9276167390d87139b83f842631b0d87c)
+        ;
+
+        
+    
+    
+            circle_marker_4bff7e7b829ae8241a198b8923650e1e.bindTooltip(
+                `<div>
+                     大王庄街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d67027c2f9c1289062195c759137e9e1 = L.circleMarker(
+                [39.112605, 117.242882],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_12e75ebfe13c86f8e42668fd43ca2213 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d912ed942ecfd853f45ebd66332f394b = $(`<div id="html_d912ed942ecfd853f45ebd66332f394b" style="width: 100.0%; height: 100.0%;">     <b>大直沽街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_12e75ebfe13c86f8e42668fd43ca2213.setContent(html_d912ed942ecfd853f45ebd66332f394b);
+            
+        
+
+        circle_marker_d67027c2f9c1289062195c759137e9e1.bindPopup(popup_12e75ebfe13c86f8e42668fd43ca2213)
+        ;
+
+        
+    
+    
+            circle_marker_d67027c2f9c1289062195c759137e9e1.bindTooltip(
+                `<div>
+                     大直沽街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e81578644da37504f18740a382dde63 = L.circleMarker(
+                [39.109545, 117.26582],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_833868dba6f23d315480fbc9adbee288 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_489684dde4fa49883d16336f0a44bd1b = $(`<div id="html_489684dde4fa49883d16336f0a44bd1b" style="width: 100.0%; height: 100.0%;">     <b>中山门街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_833868dba6f23d315480fbc9adbee288.setContent(html_489684dde4fa49883d16336f0a44bd1b);
+            
+        
+
+        circle_marker_9e81578644da37504f18740a382dde63.bindPopup(popup_833868dba6f23d315480fbc9adbee288)
+        ;
+
+        
+    
+    
+            circle_marker_9e81578644da37504f18740a382dde63.bindTooltip(
+                `<div>
+                     中山门街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05ccd1e9bdf37d67dde4836555c7ffc6 = L.circleMarker(
+                [39.092503, 117.252172],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_bee12740efea85b439d911ac43a041f9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fad291cc73fba74ac1fed4a4eab9eed4 = $(`<div id="html_fad291cc73fba74ac1fed4a4eab9eed4" style="width: 100.0%; height: 100.0%;">     <b>富民路街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_bee12740efea85b439d911ac43a041f9.setContent(html_fad291cc73fba74ac1fed4a4eab9eed4);
+            
+        
+
+        circle_marker_05ccd1e9bdf37d67dde4836555c7ffc6.bindPopup(popup_bee12740efea85b439d911ac43a041f9)
+        ;
+
+        
+    
+    
+            circle_marker_05ccd1e9bdf37d67dde4836555c7ffc6.bindTooltip(
+                `<div>
+                     富民路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbf1cc53fc81423d48147498468dd7f0 = L.circleMarker(
+                [39.101022, 117.281744],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_75f53e1798d4bc7a1b1bcdc64eb827f9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_77d431a94e365092bf1c2005a47eafdb = $(`<div id="html_77d431a94e365092bf1c2005a47eafdb" style="width: 100.0%; height: 100.0%;">     <b>二号桥街道</b>（河东区）<br>     LISA类型：<b>LL</b>     </div>`)[0];
+                popup_75f53e1798d4bc7a1b1bcdc64eb827f9.setContent(html_77d431a94e365092bf1c2005a47eafdb);
+            
+        
+
+        circle_marker_bbf1cc53fc81423d48147498468dd7f0.bindPopup(popup_75f53e1798d4bc7a1b1bcdc64eb827f9)
+        ;
+
+        
+    
+    
+            circle_marker_bbf1cc53fc81423d48147498468dd7f0.bindTooltip(
+                `<div>
+                     二号桥街道 [LL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5df1518baa5932e10ae031a78f6a4756 = L.circleMarker(
+                [39.140904, 117.218164],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_55a0325e1bb4c0c4c5b0bd07e7a550f0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_84424b8962eca62df94d24d2ab0a4ae1 = $(`<div id="html_84424b8962eca62df94d24d2ab0a4ae1" style="width: 100.0%; height: 100.0%;">     <b>春华街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_55a0325e1bb4c0c4c5b0bd07e7a550f0.setContent(html_84424b8962eca62df94d24d2ab0a4ae1);
+            
+        
+
+        circle_marker_5df1518baa5932e10ae031a78f6a4756.bindPopup(popup_55a0325e1bb4c0c4c5b0bd07e7a550f0)
+        ;
+
+        
+    
+    
+            circle_marker_5df1518baa5932e10ae031a78f6a4756.bindTooltip(
+                `<div>
+                     春华街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87dd8f94094f0be978befa365f794e45 = L.circleMarker(
+                [39.128665, 117.241497],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_f9c52d159ffb5c5f8074c9824eba10b4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d75ece2b8c13bb587284413e2b55f67d = $(`<div id="html_d75ece2b8c13bb587284413e2b55f67d" style="width: 100.0%; height: 100.0%;">     <b>唐家口街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_f9c52d159ffb5c5f8074c9824eba10b4.setContent(html_d75ece2b8c13bb587284413e2b55f67d);
+            
+        
+
+        circle_marker_87dd8f94094f0be978befa365f794e45.bindPopup(popup_f9c52d159ffb5c5f8074c9824eba10b4)
+        ;
+
+        
+    
+    
+            circle_marker_87dd8f94094f0be978befa365f794e45.bindTooltip(
+                `<div>
+                     唐家口街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d79aad5b5e80e05d1c1db54d15f533eb = L.circleMarker(
+                [39.148279, 117.24318],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_e8243aa8d39763f6be0c936f0b1d1fa8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9f79faff3553fb5bb31aebdfd809c277 = $(`<div id="html_9f79faff3553fb5bb31aebdfd809c277" style="width: 100.0%; height: 100.0%;">     <b>向阳楼街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_e8243aa8d39763f6be0c936f0b1d1fa8.setContent(html_9f79faff3553fb5bb31aebdfd809c277);
+            
+        
+
+        circle_marker_d79aad5b5e80e05d1c1db54d15f533eb.bindPopup(popup_e8243aa8d39763f6be0c936f0b1d1fa8)
+        ;
+
+        
+    
+    
+            circle_marker_d79aad5b5e80e05d1c1db54d15f533eb.bindTooltip(
+                `<div>
+                     向阳楼街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f766367b935b9bfc1ba87cd6444a21a = L.circleMarker(
+                [39.14637, 117.242703],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_608bb12beb9f069babe9a5fc14e573bb = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b6cb967ad65542a51355066af4a0197a = $(`<div id="html_b6cb967ad65542a51355066af4a0197a" style="width: 100.0%; height: 100.0%;">     <b>常州道街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_608bb12beb9f069babe9a5fc14e573bb.setContent(html_b6cb967ad65542a51355066af4a0197a);
+            
+        
+
+        circle_marker_1f766367b935b9bfc1ba87cd6444a21a.bindPopup(popup_608bb12beb9f069babe9a5fc14e573bb)
+        ;
+
+        
+    
+    
+            circle_marker_1f766367b935b9bfc1ba87cd6444a21a.bindTooltip(
+                `<div>
+                     常州道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e629271e6ce9eedb273be73a4c727124 = L.circleMarker(
+                [39.110321, 117.274448],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_2a05d61b4768224e4985e966208a2ddd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ba3385f470adab36b1bf40f2099846ab = $(`<div id="html_ba3385f470adab36b1bf40f2099846ab" style="width: 100.0%; height: 100.0%;">     <b>上杭路街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_2a05d61b4768224e4985e966208a2ddd.setContent(html_ba3385f470adab36b1bf40f2099846ab);
+            
+        
+
+        circle_marker_e629271e6ce9eedb273be73a4c727124.bindPopup(popup_2a05d61b4768224e4985e966208a2ddd)
+        ;
+
+        
+    
+    
+            circle_marker_e629271e6ce9eedb273be73a4c727124.bindTooltip(
+                `<div>
+                     上杭路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f7e3cdb7fc47b7048993cd73593a18b = L.circleMarker(
+                [39.14234, 117.276584],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_42ddbed98de8d56e6e32598546fad700 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2dd894891bcaaf75dacfc419a787b1cd = $(`<div id="html_2dd894891bcaaf75dacfc419a787b1cd" style="width: 100.0%; height: 100.0%;">     <b>东新街道</b>（河东区）<br>     LISA类型：<b>LL</b>     </div>`)[0];
+                popup_42ddbed98de8d56e6e32598546fad700.setContent(html_2dd894891bcaaf75dacfc419a787b1cd);
+            
+        
+
+        circle_marker_4f7e3cdb7fc47b7048993cd73593a18b.bindPopup(popup_42ddbed98de8d56e6e32598546fad700)
+        ;
+
+        
+    
+    
+            circle_marker_4f7e3cdb7fc47b7048993cd73593a18b.bindTooltip(
+                `<div>
+                     东新街道 [LL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0048c1b993455f754172e7da7dad61c = L.circleMarker(
+                [39.150457, 117.281907],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_4f7c5672e55937d0b972d879fbe401b6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_33a9e423609d384161e2e298c30dc0fb = $(`<div id="html_33a9e423609d384161e2e298c30dc0fb" style="width: 100.0%; height: 100.0%;">     <b>鲁山道街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_4f7c5672e55937d0b972d879fbe401b6.setContent(html_33a9e423609d384161e2e298c30dc0fb);
+            
+        
+
+        circle_marker_a0048c1b993455f754172e7da7dad61c.bindPopup(popup_4f7c5672e55937d0b972d879fbe401b6)
+        ;
+
+        
+    
+    
+            circle_marker_a0048c1b993455f754172e7da7dad61c.bindTooltip(
+                `<div>
+                     鲁山道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f18c23776ebb1a3cc7dc55f32d71af0 = L.circleMarker(
+                [39.12135, 117.23687],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_499c5b91f92dfe64b9c30936eaf74bcd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_99d04bdbb62642d509312e0333df7379 = $(`<div id="html_99d04bdbb62642d509312e0333df7379" style="width: 100.0%; height: 100.0%;">     <b>天津铁厂街道</b>（河东区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_499c5b91f92dfe64b9c30936eaf74bcd.setContent(html_99d04bdbb62642d509312e0333df7379);
+            
+        
+
+        circle_marker_7f18c23776ebb1a3cc7dc55f32d71af0.bindPopup(popup_499c5b91f92dfe64b9c30936eaf74bcd)
+        ;
+
+        
+    
+    
+            circle_marker_7f18c23776ebb1a3cc7dc55f32d71af0.bindTooltip(
+                `<div>
+                     天津铁厂街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19dad869f4f47e019b9bda899839fd49 = L.circleMarker(
+                [39.112227, 117.218748],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_ebbb0e6c00310df9fbcfb9ddcdceb8d0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4333347afff04fd5dd5623ee082f7f87 = $(`<div id="html_4333347afff04fd5dd5623ee082f7f87" style="width: 100.0%; height: 100.0%;">     <b>大营门街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_ebbb0e6c00310df9fbcfb9ddcdceb8d0.setContent(html_4333347afff04fd5dd5623ee082f7f87);
+            
+        
+
+        circle_marker_19dad869f4f47e019b9bda899839fd49.bindPopup(popup_ebbb0e6c00310df9fbcfb9ddcdceb8d0)
+        ;
+
+        
+    
+    
+            circle_marker_19dad869f4f47e019b9bda899839fd49.bindTooltip(
+                `<div>
+                     大营门街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3f00a28a933c3c756e1704d0630c379 = L.circleMarker(
+                [39.10609, 117.225327],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_5d0ce03ed063ebed668dced5be332692 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_611280af761def29b7e8678a16bb006f = $(`<div id="html_611280af761def29b7e8678a16bb006f" style="width: 100.0%; height: 100.0%;">     <b>下瓦房街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_5d0ce03ed063ebed668dced5be332692.setContent(html_611280af761def29b7e8678a16bb006f);
+            
+        
+
+        circle_marker_a3f00a28a933c3c756e1704d0630c379.bindPopup(popup_5d0ce03ed063ebed668dced5be332692)
+        ;
+
+        
+    
+    
+            circle_marker_a3f00a28a933c3c756e1704d0630c379.bindTooltip(
+                `<div>
+                     下瓦房街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebb38f03dbec301dd6c4207e5bbdfb52 = L.circleMarker(
+                [39.101633, 117.214106],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_5db4601f271a35879559fc6a4307f1d8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_256b34d3abb753f3fbdcafc4dd160657 = $(`<div id="html_256b34d3abb753f3fbdcafc4dd160657" style="width: 100.0%; height: 100.0%;">     <b>桃园街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_5db4601f271a35879559fc6a4307f1d8.setContent(html_256b34d3abb753f3fbdcafc4dd160657);
+            
+        
+
+        circle_marker_ebb38f03dbec301dd6c4207e5bbdfb52.bindPopup(popup_5db4601f271a35879559fc6a4307f1d8)
+        ;
+
+        
+    
+    
+            circle_marker_ebb38f03dbec301dd6c4207e5bbdfb52.bindTooltip(
+                `<div>
+                     桃园街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cd5704f24f9aae45f457044ce9b805c = L.circleMarker(
+                [39.098031, 117.221729],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_0a2d3b0ac823433519eef7d40ba21eaa = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7caa5c7c36dc71472c60fc0069cda849 = $(`<div id="html_7caa5c7c36dc71472c60fc0069cda849" style="width: 100.0%; height: 100.0%;">     <b>挂甲寺街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_0a2d3b0ac823433519eef7d40ba21eaa.setContent(html_7caa5c7c36dc71472c60fc0069cda849);
+            
+        
+
+        circle_marker_8cd5704f24f9aae45f457044ce9b805c.bindPopup(popup_0a2d3b0ac823433519eef7d40ba21eaa)
+        ;
+
+        
+    
+    
+            circle_marker_8cd5704f24f9aae45f457044ce9b805c.bindTooltip(
+                `<div>
+                     挂甲寺街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43487db3c6dcdfda8ee665a20cde049d = L.circleMarker(
+                [39.098844, 117.200449],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_b267b2cec701731890b8cda717970034 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e67dd602961020b6541e33f83568d9a9 = $(`<div id="html_e67dd602961020b6541e33f83568d9a9" style="width: 100.0%; height: 100.0%;">     <b>马场街道</b>（河西区）<br>     LISA类型：<b>HH</b>     </div>`)[0];
+                popup_b267b2cec701731890b8cda717970034.setContent(html_e67dd602961020b6541e33f83568d9a9);
+            
+        
+
+        circle_marker_43487db3c6dcdfda8ee665a20cde049d.bindPopup(popup_b267b2cec701731890b8cda717970034)
+        ;
+
+        
+    
+    
+            circle_marker_43487db3c6dcdfda8ee665a20cde049d.bindTooltip(
+                `<div>
+                     马场街道 [HH]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdce296d9c54831ab81e4b90f8248be4 = L.circleMarker(
+                [39.098602, 117.210452],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_06cc163c4f263e3d9229fd50b231bba1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_dc552c24398f205cc23992b8edbbce4d = $(`<div id="html_dc552c24398f205cc23992b8edbbce4d" style="width: 100.0%; height: 100.0%;">     <b>越秀路街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_06cc163c4f263e3d9229fd50b231bba1.setContent(html_dc552c24398f205cc23992b8edbbce4d);
+            
+        
+
+        circle_marker_cdce296d9c54831ab81e4b90f8248be4.bindPopup(popup_06cc163c4f263e3d9229fd50b231bba1)
+        ;
+
+        
+    
+    
+            circle_marker_cdce296d9c54831ab81e4b90f8248be4.bindTooltip(
+                `<div>
+                     越秀路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60768e81b5b0027693688ca370844466 = L.circleMarker(
+                [39.077448, 117.21401],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_a4fd1d3fda522494de1855af41609f77 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_24a525dfbd1ef383d2750de739b8b9c9 = $(`<div id="html_24a525dfbd1ef383d2750de739b8b9c9" style="width: 100.0%; height: 100.0%;">     <b>友谊路街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_a4fd1d3fda522494de1855af41609f77.setContent(html_24a525dfbd1ef383d2750de739b8b9c9);
+            
+        
+
+        circle_marker_60768e81b5b0027693688ca370844466.bindPopup(popup_a4fd1d3fda522494de1855af41609f77)
+        ;
+
+        
+    
+    
+            circle_marker_60768e81b5b0027693688ca370844466.bindTooltip(
+                `<div>
+                     友谊路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da58adf19d4b569b8b4b3827b5f9fd06 = L.circleMarker(
+                [39.0902, 117.2065],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_d2f8dc7032a4a38c19e1819d286a79ef = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_abaeb141fdb74f411f139633c8925cbd = $(`<div id="html_abaeb141fdb74f411f139633c8925cbd" style="width: 100.0%; height: 100.0%;">     <b>天塔街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_d2f8dc7032a4a38c19e1819d286a79ef.setContent(html_abaeb141fdb74f411f139633c8925cbd);
+            
+        
+
+        circle_marker_da58adf19d4b569b8b4b3827b5f9fd06.bindPopup(popup_d2f8dc7032a4a38c19e1819d286a79ef)
+        ;
+
+        
+    
+    
+            circle_marker_da58adf19d4b569b8b4b3827b5f9fd06.bindTooltip(
+                `<div>
+                     天塔街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22bdffa66037e3638c347525fa0e4eaa = L.circleMarker(
+                [39.061996, 117.245971],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_9b7bc05fb308c7223d91a7088c6f8791 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ff49c7dc8b23c48f3613abfc8bc177e9 = $(`<div id="html_ff49c7dc8b23c48f3613abfc8bc177e9" style="width: 100.0%; height: 100.0%;">     <b>尖山街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_9b7bc05fb308c7223d91a7088c6f8791.setContent(html_ff49c7dc8b23c48f3613abfc8bc177e9);
+            
+        
+
+        circle_marker_22bdffa66037e3638c347525fa0e4eaa.bindPopup(popup_9b7bc05fb308c7223d91a7088c6f8791)
+        ;
+
+        
+    
+    
+            circle_marker_22bdffa66037e3638c347525fa0e4eaa.bindTooltip(
+                `<div>
+                     尖山街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_10f0fd417f0385ccba98395c5bd1c22a = L.circleMarker(
+                [39.07254, 117.25523],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_f1e6c05219f59864e92e4a1dcacd211e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8ebe59e27232627e239608e81f3be290 = $(`<div id="html_8ebe59e27232627e239608e81f3be290" style="width: 100.0%; height: 100.0%;">     <b>陈塘庄街道</b>（河西区）<br>     LISA类型：<b>LL</b>     </div>`)[0];
+                popup_f1e6c05219f59864e92e4a1dcacd211e.setContent(html_8ebe59e27232627e239608e81f3be290);
+            
+        
+
+        circle_marker_10f0fd417f0385ccba98395c5bd1c22a.bindPopup(popup_f1e6c05219f59864e92e4a1dcacd211e)
+        ;
+
+        
+    
+    
+            circle_marker_10f0fd417f0385ccba98395c5bd1c22a.bindTooltip(
+                `<div>
+                     陈塘庄街道 [LL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ca297f089cdd35d35aaca83170caab0 = L.circleMarker(
+                [39.067857, 117.278297],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2c7bb6", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_02984ae94772b35d0edff5d6929fc909 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c3663731ef8893a0f70e603504c0d26b = $(`<div id="html_c3663731ef8893a0f70e603504c0d26b" style="width: 100.0%; height: 100.0%;">     <b>柳林街道</b>（河西区）<br>     LISA类型：<b>LL</b>     </div>`)[0];
+                popup_02984ae94772b35d0edff5d6929fc909.setContent(html_c3663731ef8893a0f70e603504c0d26b);
+            
+        
+
+        circle_marker_7ca297f089cdd35d35aaca83170caab0.bindPopup(popup_02984ae94772b35d0edff5d6929fc909)
+        ;
+
+        
+    
+    
+            circle_marker_7ca297f089cdd35d35aaca83170caab0.bindTooltip(
+                `<div>
+                     柳林街道 [LL]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_662443f0adaf70fa6877db005c44e222 = L.circleMarker(
+                [39.080911, 117.202735],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_d66ae0d807a5be4f53cd38cb51f7ea8b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3a2243b3dd375e80e2c51bb9af26c6f0 = $(`<div id="html_3a2243b3dd375e80e2c51bb9af26c6f0" style="width: 100.0%; height: 100.0%;">     <b>东海街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_d66ae0d807a5be4f53cd38cb51f7ea8b.setContent(html_3a2243b3dd375e80e2c51bb9af26c6f0);
+            
+        
+
+        circle_marker_662443f0adaf70fa6877db005c44e222.bindPopup(popup_d66ae0d807a5be4f53cd38cb51f7ea8b)
+        ;
+
+        
+    
+    
+            circle_marker_662443f0adaf70fa6877db005c44e222.bindTooltip(
+                `<div>
+                     东海街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7b66a663fb597fc7156444f1b6a778d = L.circleMarker(
+                [39.06473, 117.21637],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_325586f5967cd8adc1f29d43cf929307 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_68e931a9d618df8e8ab783fd827c5ce8 = $(`<div id="html_68e931a9d618df8e8ab783fd827c5ce8" style="width: 100.0%; height: 100.0%;">     <b>梅江街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_325586f5967cd8adc1f29d43cf929307.setContent(html_68e931a9d618df8e8ab783fd827c5ce8);
+            
+        
+
+        circle_marker_b7b66a663fb597fc7156444f1b6a778d.bindPopup(popup_325586f5967cd8adc1f29d43cf929307)
+        ;
+
+        
+    
+    
+            circle_marker_b7b66a663fb597fc7156444f1b6a778d.bindTooltip(
+                `<div>
+                     梅江街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6583fada47e4c992c238e0d2dbad098 = L.circleMarker(
+                [39.097629, 117.186372],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_7fd59effa00e45ba52995ffd6a738cdd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8623b60e3c697689b1da88542dbb6af2 = $(`<div id="html_8623b60e3c697689b1da88542dbb6af2" style="width: 100.0%; height: 100.0%;">     <b>太湖路街道</b>（河西区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_7fd59effa00e45ba52995ffd6a738cdd.setContent(html_8623b60e3c697689b1da88542dbb6af2);
+            
+        
+
+        circle_marker_e6583fada47e4c992c238e0d2dbad098.bindPopup(popup_7fd59effa00e45ba52995ffd6a738cdd)
+        ;
+
+        
+    
+    
+            circle_marker_e6583fada47e4c992c238e0d2dbad098.bindTooltip(
+                `<div>
+                     太湖路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_800656525fd4a301daa89ed0eb056e8c = L.circleMarker(
+                [39.140826, 117.152781],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_04647325e47dd8a253115c9472a86965 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ce61171ab106f16f65a30ebd14790aea = $(`<div id="html_ce61171ab106f16f65a30ebd14790aea" style="width: 100.0%; height: 100.0%;">     <b>长虹街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_04647325e47dd8a253115c9472a86965.setContent(html_ce61171ab106f16f65a30ebd14790aea);
+            
+        
+
+        circle_marker_800656525fd4a301daa89ed0eb056e8c.bindPopup(popup_04647325e47dd8a253115c9472a86965)
+        ;
+
+        
+    
+    
+            circle_marker_800656525fd4a301daa89ed0eb056e8c.bindTooltip(
+                `<div>
+                     长虹街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acf9c61cdeec9801c678c5b90204283b = L.circleMarker(
+                [39.142985, 117.175523],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_6e4dc2d8fd1834281817018cdebf9abf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_fa5a0139d14bd99bf6878e5a4a0d816b = $(`<div id="html_fa5a0139d14bd99bf6878e5a4a0d816b" style="width: 100.0%; height: 100.0%;">     <b>鼓楼街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_6e4dc2d8fd1834281817018cdebf9abf.setContent(html_fa5a0139d14bd99bf6878e5a4a0d816b);
+            
+        
+
+        circle_marker_acf9c61cdeec9801c678c5b90204283b.bindPopup(popup_6e4dc2d8fd1834281817018cdebf9abf)
+        ;
+
+        
+    
+    
+            circle_marker_acf9c61cdeec9801c678c5b90204283b.bindTooltip(
+                `<div>
+                     鼓楼街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a75eaaac8123f65947b1e8eebc78366a = L.circleMarker(
+                [39.134716, 117.179756],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_cccdb93cdef89a4c2b8348ce7e89142a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0957117683d488c5f44909656308531c = $(`<div id="html_0957117683d488c5f44909656308531c" style="width: 100.0%; height: 100.0%;">     <b>兴南街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_cccdb93cdef89a4c2b8348ce7e89142a.setContent(html_0957117683d488c5f44909656308531c);
+            
+        
+
+        circle_marker_a75eaaac8123f65947b1e8eebc78366a.bindPopup(popup_cccdb93cdef89a4c2b8348ce7e89142a)
+        ;
+
+        
+    
+    
+            circle_marker_a75eaaac8123f65947b1e8eebc78366a.bindTooltip(
+                `<div>
+                     兴南街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3421ea9fb30e8749eacf710babe738d = L.circleMarker(
+                [39.135322, 117.160555],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_e8409656273b27444b0e4ee6cdadeff3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1e21199c4a9e894c6feee57605a31693 = $(`<div id="html_1e21199c4a9e894c6feee57605a31693" style="width: 100.0%; height: 100.0%;">     <b>广开街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_e8409656273b27444b0e4ee6cdadeff3.setContent(html_1e21199c4a9e894c6feee57605a31693);
+            
+        
+
+        circle_marker_b3421ea9fb30e8749eacf710babe738d.bindPopup(popup_e8409656273b27444b0e4ee6cdadeff3)
+        ;
+
+        
+    
+    
+            circle_marker_b3421ea9fb30e8749eacf710babe738d.bindTooltip(
+                `<div>
+                     广开街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f600175ddabd182e1f2b0484a10a34df = L.circleMarker(
+                [39.119041, 117.161478],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_d77c9269b949973c66fb1748fe0c750f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6fe04d3498de67a635b701f077c3274b = $(`<div id="html_6fe04d3498de67a635b701f077c3274b" style="width: 100.0%; height: 100.0%;">     <b>万兴街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_d77c9269b949973c66fb1748fe0c750f.setContent(html_6fe04d3498de67a635b701f077c3274b);
+            
+        
+
+        circle_marker_f600175ddabd182e1f2b0484a10a34df.bindPopup(popup_d77c9269b949973c66fb1748fe0c750f)
+        ;
+
+        
+    
+    
+            circle_marker_f600175ddabd182e1f2b0484a10a34df.bindTooltip(
+                `<div>
+                     万兴街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e2f6b2845f6b7cd3522fdff5d6536c7 = L.circleMarker(
+                [39.112805, 117.166075],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_b9cc5f36b5e11e85b10c3d622548058e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8821fe0f99b3ee19a604723ce0751855 = $(`<div id="html_8821fe0f99b3ee19a604723ce0751855" style="width: 100.0%; height: 100.0%;">     <b>学府街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_b9cc5f36b5e11e85b10c3d622548058e.setContent(html_8821fe0f99b3ee19a604723ce0751855);
+            
+        
+
+        circle_marker_2e2f6b2845f6b7cd3522fdff5d6536c7.bindPopup(popup_b9cc5f36b5e11e85b10c3d622548058e)
+        ;
+
+        
+    
+    
+            circle_marker_2e2f6b2845f6b7cd3522fdff5d6536c7.bindTooltip(
+                `<div>
+                     学府街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7783357d70e6b652cf0d11b11a276160 = L.circleMarker(
+                [39.116438, 117.140292],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_f24fc6fb6814ff7b898b21b8259a1ff6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_06f310174be344aeb780c5757e8201a7 = $(`<div id="html_06f310174be344aeb780c5757e8201a7" style="width: 100.0%; height: 100.0%;">     <b>向阳路街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_f24fc6fb6814ff7b898b21b8259a1ff6.setContent(html_06f310174be344aeb780c5757e8201a7);
+            
+        
+
+        circle_marker_7783357d70e6b652cf0d11b11a276160.bindPopup(popup_f24fc6fb6814ff7b898b21b8259a1ff6)
+        ;
+
+        
+    
+    
+            circle_marker_7783357d70e6b652cf0d11b11a276160.bindTooltip(
+                `<div>
+                     向阳路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_949708938b73e9cc7bdc463da959391e = L.circleMarker(
+                [39.126658, 117.146757],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_1296862f23d1816d58f42eff43de0e56 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4376581efeaf0bf084609f15faa97560 = $(`<div id="html_4376581efeaf0bf084609f15faa97560" style="width: 100.0%; height: 100.0%;">     <b>嘉陵道街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_1296862f23d1816d58f42eff43de0e56.setContent(html_4376581efeaf0bf084609f15faa97560);
+            
+        
+
+        circle_marker_949708938b73e9cc7bdc463da959391e.bindPopup(popup_1296862f23d1816d58f42eff43de0e56)
+        ;
+
+        
+    
+    
+            circle_marker_949708938b73e9cc7bdc463da959391e.bindTooltip(
+                `<div>
+                     嘉陵道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3159fb8734fe997264c872292d32e7b0 = L.circleMarker(
+                [39.100575, 117.147329],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_8f671d3707d01f074638d3846c5e3be8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e34a10508b660fb98b854b8c51254dd6 = $(`<div id="html_e34a10508b660fb98b854b8c51254dd6" style="width: 100.0%; height: 100.0%;">     <b>王顶堤街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_8f671d3707d01f074638d3846c5e3be8.setContent(html_e34a10508b660fb98b854b8c51254dd6);
+            
+        
+
+        circle_marker_3159fb8734fe997264c872292d32e7b0.bindPopup(popup_8f671d3707d01f074638d3846c5e3be8)
+        ;
+
+        
+    
+    
+            circle_marker_3159fb8734fe997264c872292d32e7b0.bindTooltip(
+                `<div>
+                     王顶堤街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6477c2a34d4996bcd4e4380da6db8b41 = L.circleMarker(
+                [39.095794, 117.1655],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#abd9e9", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_c6c2aa5675b76c1db6c7b66dfb259926 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8dd26f44578c96e1dbd0dcd88a537990 = $(`<div id="html_8dd26f44578c96e1dbd0dcd88a537990" style="width: 100.0%; height: 100.0%;">     <b>水上公园街道</b>（南开区）<br>     LISA类型：<b>LH</b>     </div>`)[0];
+                popup_c6c2aa5675b76c1db6c7b66dfb259926.setContent(html_8dd26f44578c96e1dbd0dcd88a537990);
+            
+        
+
+        circle_marker_6477c2a34d4996bcd4e4380da6db8b41.bindPopup(popup_c6c2aa5675b76c1db6c7b66dfb259926)
+        ;
+
+        
+    
+    
+            circle_marker_6477c2a34d4996bcd4e4380da6db8b41.bindTooltip(
+                `<div>
+                     水上公园街道 [LH]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_311e45831e8e60143a1e2df979617104 = L.circleMarker(
+                [39.067965, 117.177848],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_2c9370c2bd250f22b24c98e2deec2707 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_83a6b223c456c82e0f649a3e888bda7e = $(`<div id="html_83a6b223c456c82e0f649a3e888bda7e" style="width: 100.0%; height: 100.0%;">     <b>体育中心街道</b>（南开区）<br>     LISA类型：<b>HH</b>     </div>`)[0];
+                popup_2c9370c2bd250f22b24c98e2deec2707.setContent(html_83a6b223c456c82e0f649a3e888bda7e);
+            
+        
+
+        circle_marker_311e45831e8e60143a1e2df979617104.bindPopup(popup_2c9370c2bd250f22b24c98e2deec2707)
+        ;
+
+        
+    
+    
+            circle_marker_311e45831e8e60143a1e2df979617104.bindTooltip(
+                `<div>
+                     体育中心街道 [HH]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_677259920e5e4ac7d1091c051d5ec4bb = L.circleMarker(
+                [39.085784, 117.126661],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_dc2c008587648f0448c89d79a6475485 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d5b70780a031f0e1872caaa6961e3c73 = $(`<div id="html_d5b70780a031f0e1872caaa6961e3c73" style="width: 100.0%; height: 100.0%;">     <b>华苑街道</b>（南开区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_dc2c008587648f0448c89d79a6475485.setContent(html_d5b70780a031f0e1872caaa6961e3c73);
+            
+        
+
+        circle_marker_677259920e5e4ac7d1091c051d5ec4bb.bindPopup(popup_dc2c008587648f0448c89d79a6475485)
+        ;
+
+        
+    
+    
+            circle_marker_677259920e5e4ac7d1091c051d5ec4bb.bindTooltip(
+                `<div>
+                     华苑街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_113b588ff490272984c74837960e714e = L.circleMarker(
+                [39.148133, 117.201089],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_9a85fd642395e89f71c3be6ef593388c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_68d9632b53e71ba061520890f615116a = $(`<div id="html_68d9632b53e71ba061520890f615116a" style="width: 100.0%; height: 100.0%;">     <b>光复道街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_9a85fd642395e89f71c3be6ef593388c.setContent(html_68d9632b53e71ba061520890f615116a);
+            
+        
+
+        circle_marker_113b588ff490272984c74837960e714e.bindPopup(popup_9a85fd642395e89f71c3be6ef593388c)
+        ;
+
+        
+    
+    
+            circle_marker_113b588ff490272984c74837960e714e.bindTooltip(
+                `<div>
+                     光复道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5265c2d1df1d90aae34b397566e7f28f = L.circleMarker(
+                [39.155178, 117.203372],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_f7cffb720da1450b809479e963990c42 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f085d177e1bd87aa4094ca5186356db9 = $(`<div id="html_f085d177e1bd87aa4094ca5186356db9" style="width: 100.0%; height: 100.0%;">     <b>望海楼街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_f7cffb720da1450b809479e963990c42.setContent(html_f085d177e1bd87aa4094ca5186356db9);
+            
+        
+
+        circle_marker_5265c2d1df1d90aae34b397566e7f28f.bindPopup(popup_f7cffb720da1450b809479e963990c42)
+        ;
+
+        
+    
+    
+            circle_marker_5265c2d1df1d90aae34b397566e7f28f.bindTooltip(
+                `<div>
+                     望海楼街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c5d1551c25282654c0b1132babd6f91 = L.circleMarker(
+                [39.158445, 117.195351],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_71293665bff569b4d13140b17ae7e73c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_661ac5cd195ee40559c9289741e4ee1b = $(`<div id="html_661ac5cd195ee40559c9289741e4ee1b" style="width: 100.0%; height: 100.0%;">     <b>鸿顺里街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_71293665bff569b4d13140b17ae7e73c.setContent(html_661ac5cd195ee40559c9289741e4ee1b);
+            
+        
+
+        circle_marker_8c5d1551c25282654c0b1132babd6f91.bindPopup(popup_71293665bff569b4d13140b17ae7e73c)
+        ;
+
+        
+    
+    
+            circle_marker_8c5d1551c25282654c0b1132babd6f91.bindTooltip(
+                `<div>
+                     鸿顺里街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1a94b68ba9f29c06c80f1c3d9388877 = L.circleMarker(
+                [39.150034, 117.235127],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_60fe2e852f123677805253722a5e759a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1b536816d6469e60f91e9314572f7293 = $(`<div id="html_1b536816d6469e60f91e9314572f7293" style="width: 100.0%; height: 100.0%;">     <b>新开河街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_60fe2e852f123677805253722a5e759a.setContent(html_1b536816d6469e60f91e9314572f7293);
+            
+        
+
+        circle_marker_a1a94b68ba9f29c06c80f1c3d9388877.bindPopup(popup_60fe2e852f123677805253722a5e759a)
+        ;
+
+        
+    
+    
+            circle_marker_a1a94b68ba9f29c06c80f1c3d9388877.bindTooltip(
+                `<div>
+                     新开河街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66ee515672b42dd5fda65826d56b07dc = L.circleMarker(
+                [39.189008, 117.203684],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_0573450138866f9849f03938897da6ff = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d0a0bf6b223acfb344205bc139e8bd6e = $(`<div id="html_d0a0bf6b223acfb344205bc139e8bd6e" style="width: 100.0%; height: 100.0%;">     <b>铁东路街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_0573450138866f9849f03938897da6ff.setContent(html_d0a0bf6b223acfb344205bc139e8bd6e);
+            
+        
+
+        circle_marker_66ee515672b42dd5fda65826d56b07dc.bindPopup(popup_0573450138866f9849f03938897da6ff)
+        ;
+
+        
+    
+    
+            circle_marker_66ee515672b42dd5fda65826d56b07dc.bindTooltip(
+                `<div>
+                     铁东路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf3c491befb11377475c17e5ac7542ac = L.circleMarker(
+                [39.171071, 117.230074],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_4e5f57d52ca64643d84eb7bca3d862e9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_022dc8c8f237612c2050e930bc9effc8 = $(`<div id="html_022dc8c8f237612c2050e930bc9effc8" style="width: 100.0%; height: 100.0%;">     <b>建昌道街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_4e5f57d52ca64643d84eb7bca3d862e9.setContent(html_022dc8c8f237612c2050e930bc9effc8);
+            
+        
+
+        circle_marker_bf3c491befb11377475c17e5ac7542ac.bindPopup(popup_4e5f57d52ca64643d84eb7bca3d862e9)
+        ;
+
+        
+    
+    
+            circle_marker_bf3c491befb11377475c17e5ac7542ac.bindTooltip(
+                `<div>
+                     建昌道街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5bd6557cd280e0140754782d49df95c = L.circleMarker(
+                [39.161467, 117.218621],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_ea319dc3909d1ace6d56ac3bc3d0eed8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4bd0b2b0a53ad51bb98b6543b483caac = $(`<div id="html_4bd0b2b0a53ad51bb98b6543b483caac" style="width: 100.0%; height: 100.0%;">     <b>宁园街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_ea319dc3909d1ace6d56ac3bc3d0eed8.setContent(html_4bd0b2b0a53ad51bb98b6543b483caac);
+            
+        
+
+        circle_marker_c5bd6557cd280e0140754782d49df95c.bindPopup(popup_ea319dc3909d1ace6d56ac3bc3d0eed8)
+        ;
+
+        
+    
+    
+            circle_marker_c5bd6557cd280e0140754782d49df95c.bindTooltip(
+                `<div>
+                     宁园街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce96f6521ef0296b98692dfdb4a78b14 = L.circleMarker(
+                [39.154349, 117.219871],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_58f6782b85fac5cb63a097f98edea678 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_420475586f0156f0e78e2484a97caa1c = $(`<div id="html_420475586f0156f0e78e2484a97caa1c" style="width: 100.0%; height: 100.0%;">     <b>王串场街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_58f6782b85fac5cb63a097f98edea678.setContent(html_420475586f0156f0e78e2484a97caa1c);
+            
+        
+
+        circle_marker_ce96f6521ef0296b98692dfdb4a78b14.bindPopup(popup_58f6782b85fac5cb63a097f98edea678)
+        ;
+
+        
+    
+    
+            circle_marker_ce96f6521ef0296b98692dfdb4a78b14.bindTooltip(
+                `<div>
+                     王串场街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d448bc39e635e3294067bda8d9be87fe = L.circleMarker(
+                [39.164028, 117.188403],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_75f867d4ff5caa277213b66840efdb1f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5f90541e3d8591262cb6748752be1ca9 = $(`<div id="html_5f90541e3d8591262cb6748752be1ca9" style="width: 100.0%; height: 100.0%;">     <b>江都路街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_75f867d4ff5caa277213b66840efdb1f.setContent(html_5f90541e3d8591262cb6748752be1ca9);
+            
+        
+
+        circle_marker_d448bc39e635e3294067bda8d9be87fe.bindPopup(popup_75f867d4ff5caa277213b66840efdb1f)
+        ;
+
+        
+    
+    
+            circle_marker_d448bc39e635e3294067bda8d9be87fe.bindTooltip(
+                `<div>
+                     江都路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f46d938d410823326ec58c8fc905de57 = L.circleMarker(
+                [39.164044, 117.246644],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_2a294d7f4b945f864dfee68dc76d8b72 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d3c88324eed0733ace7a017312704928 = $(`<div id="html_d3c88324eed0733ace7a017312704928" style="width: 100.0%; height: 100.0%;">     <b>月牙河街道</b>（河北区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_2a294d7f4b945f864dfee68dc76d8b72.setContent(html_d3c88324eed0733ace7a017312704928);
+            
+        
+
+        circle_marker_f46d938d410823326ec58c8fc905de57.bindPopup(popup_2a294d7f4b945f864dfee68dc76d8b72)
+        ;
+
+        
+    
+    
+            circle_marker_f46d938d410823326ec58c8fc905de57.bindTooltip(
+                `<div>
+                     月牙河街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24bd951b3eb8b05b8f5ff9cf31eed2fc = L.circleMarker(
+                [39.171055, 117.150505],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_6d10838bcfd835188e6f413e1525cc75 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f861e15c6c8a38a0583416a5a0c6ccf2 = $(`<div id="html_f861e15c6c8a38a0583416a5a0c6ccf2" style="width: 100.0%; height: 100.0%;">     <b>西于庄街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_6d10838bcfd835188e6f413e1525cc75.setContent(html_f861e15c6c8a38a0583416a5a0c6ccf2);
+            
+        
+
+        circle_marker_24bd951b3eb8b05b8f5ff9cf31eed2fc.bindPopup(popup_6d10838bcfd835188e6f413e1525cc75)
+        ;
+
+        
+    
+    
+            circle_marker_24bd951b3eb8b05b8f5ff9cf31eed2fc.bindTooltip(
+                `<div>
+                     西于庄街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d83e98322d0225d81e972b4a9a54ac75 = L.circleMarker(
+                [39.194909, 117.130096],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_4f6f32ea7402fece7665e159b63f7643 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_50b501531de7106faba408c195b88136 = $(`<div id="html_50b501531de7106faba408c195b88136" style="width: 100.0%; height: 100.0%;">     <b>双环村街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_4f6f32ea7402fece7665e159b63f7643.setContent(html_50b501531de7106faba408c195b88136);
+            
+        
+
+        circle_marker_d83e98322d0225d81e972b4a9a54ac75.bindPopup(popup_4f6f32ea7402fece7665e159b63f7643)
+        ;
+
+        
+    
+    
+            circle_marker_d83e98322d0225d81e972b4a9a54ac75.bindTooltip(
+                `<div>
+                     双环村街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9ddabd2325c19e9e70de0154cd4b5f0 = L.circleMarker(
+                [39.183187, 117.142384],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_e7e7316c093d72cc5215a277563e1269 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f2f12ebb50e387f03e4dfe3e60cc265a = $(`<div id="html_f2f12ebb50e387f03e4dfe3e60cc265a" style="width: 100.0%; height: 100.0%;">     <b>咸阳北路街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_e7e7316c093d72cc5215a277563e1269.setContent(html_f2f12ebb50e387f03e4dfe3e60cc265a);
+            
+        
+
+        circle_marker_f9ddabd2325c19e9e70de0154cd4b5f0.bindPopup(popup_e7e7316c093d72cc5215a277563e1269)
+        ;
+
+        
+    
+    
+            circle_marker_f9ddabd2325c19e9e70de0154cd4b5f0.bindTooltip(
+                `<div>
+                     咸阳北路街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4fa101a8ef85801940ba373b4925be5 = L.circleMarker(
+                [39.174484, 117.164388],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_4ec474f7df57312d611a9fc21444b3b8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eb9713badcbecc71c7c4998a689c3d09 = $(`<div id="html_eb9713badcbecc71c7c4998a689c3d09" style="width: 100.0%; height: 100.0%;">     <b>丁字沽街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_4ec474f7df57312d611a9fc21444b3b8.setContent(html_eb9713badcbecc71c7c4998a689c3d09);
+            
+        
+
+        circle_marker_f4fa101a8ef85801940ba373b4925be5.bindPopup(popup_4ec474f7df57312d611a9fc21444b3b8)
+        ;
+
+        
+    
+    
+            circle_marker_f4fa101a8ef85801940ba373b4925be5.bindTooltip(
+                `<div>
+                     丁字沽街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a09b5862cb77a01e27131786d8cd8a02 = L.circleMarker(
+                [39.161435, 117.141598],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_182fabd7b1d2b5c79308879835aed772 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6e96f54af70d6c88fcf0ff9d40627fe1 = $(`<div id="html_6e96f54af70d6c88fcf0ff9d40627fe1" style="width: 100.0%; height: 100.0%;">     <b>西沽街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_182fabd7b1d2b5c79308879835aed772.setContent(html_6e96f54af70d6c88fcf0ff9d40627fe1);
+            
+        
+
+        circle_marker_a09b5862cb77a01e27131786d8cd8a02.bindPopup(popup_182fabd7b1d2b5c79308879835aed772)
+        ;
+
+        
+    
+    
+            circle_marker_a09b5862cb77a01e27131786d8cd8a02.bindTooltip(
+                `<div>
+                     西沽街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8124644a540f6378dc4619d8b7a0ea8f = L.circleMarker(
+                [39.154397, 117.170963],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_ccef69dc61aedfe6dd67ee371fe9e395 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b0f1ae836824eb0f97fe64ffbaa380b7 = $(`<div id="html_b0f1ae836824eb0f97fe64ffbaa380b7" style="width: 100.0%; height: 100.0%;">     <b>三条石街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_ccef69dc61aedfe6dd67ee371fe9e395.setContent(html_b0f1ae836824eb0f97fe64ffbaa380b7);
+            
+        
+
+        circle_marker_8124644a540f6378dc4619d8b7a0ea8f.bindPopup(popup_ccef69dc61aedfe6dd67ee371fe9e395)
+        ;
+
+        
+    
+    
+            circle_marker_8124644a540f6378dc4619d8b7a0ea8f.bindTooltip(
+                `<div>
+                     三条石街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2ae3ab6162a34b084aaec8a1a6da980 = L.circleMarker(
+                [39.152377, 117.147153],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_9c7c4af5f3fea996d538913670e80f2e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b5d3603afd56b82cfbf82768f408229c = $(`<div id="html_b5d3603afd56b82cfbf82768f408229c" style="width: 100.0%; height: 100.0%;">     <b>邵公庄街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_9c7c4af5f3fea996d538913670e80f2e.setContent(html_b5d3603afd56b82cfbf82768f408229c);
+            
+        
+
+        circle_marker_d2ae3ab6162a34b084aaec8a1a6da980.bindPopup(popup_9c7c4af5f3fea996d538913670e80f2e)
+        ;
+
+        
+    
+    
+            circle_marker_d2ae3ab6162a34b084aaec8a1a6da980.bindTooltip(
+                `<div>
+                     邵公庄街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_413321368e08e6efd5e3893971d85576 = L.circleMarker(
+                [39.151818, 117.164267],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_3e127568d84a866f13ddb5fa9e050ce6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_83dd9da5ab4c8db0cba5b82f2ded5ec1 = $(`<div id="html_83dd9da5ab4c8db0cba5b82f2ded5ec1" style="width: 100.0%; height: 100.0%;">     <b>芥园街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_3e127568d84a866f13ddb5fa9e050ce6.setContent(html_83dd9da5ab4c8db0cba5b82f2ded5ec1);
+            
+        
+
+        circle_marker_413321368e08e6efd5e3893971d85576.bindPopup(popup_3e127568d84a866f13ddb5fa9e050ce6)
+        ;
+
+        
+    
+    
+            circle_marker_413321368e08e6efd5e3893971d85576.bindTooltip(
+                `<div>
+                     芥园街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ec6946c80bd7a0b67e0b37ee95a20e5 = L.circleMarker(
+                [39.144262, 117.158503],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_ccd5553c0c2afdd2ba96b4f9dfdeaad1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ff9d3983efd4869898e5113c84fe8b1b = $(`<div id="html_ff9d3983efd4869898e5113c84fe8b1b" style="width: 100.0%; height: 100.0%;">     <b>铃铛阁街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_ccd5553c0c2afdd2ba96b4f9dfdeaad1.setContent(html_ff9d3983efd4869898e5113c84fe8b1b);
+            
+        
+
+        circle_marker_9ec6946c80bd7a0b67e0b37ee95a20e5.bindPopup(popup_ccd5553c0c2afdd2ba96b4f9dfdeaad1)
+        ;
+
+        
+    
+    
+            circle_marker_9ec6946c80bd7a0b67e0b37ee95a20e5.bindTooltip(
+                `<div>
+                     铃铛阁街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d47788383dabd21cae029ed8f387593 = L.circleMarker(
+                [39.159922, 117.112277],
+                {"bubblingMouseEvents": true, "color": "#333333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#cccccc", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 0.8}
+            ).addTo(feature_group_4086a465d7073fe4197ad87aa1e26583);
+        
+    
+        var popup_4052a286d581a01bf3edb16f62fca07b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c3f7d62defee035a0584bcf3f17140a8 = $(`<div id="html_c3f7d62defee035a0584bcf3f17140a8" style="width: 100.0%; height: 100.0%;">     <b>和苑街道</b>（红桥区）<br>     LISA类型：<b>ns</b>     </div>`)[0];
+                popup_4052a286d581a01bf3edb16f62fca07b.setContent(html_c3f7d62defee035a0584bcf3f17140a8);
+            
+        
+
+        circle_marker_6d47788383dabd21cae029ed8f387593.bindPopup(popup_4052a286d581a01bf3edb16f62fca07b)
+        ;
+
+        
+    
+    
+            circle_marker_6d47788383dabd21cae029ed8f387593.bindTooltip(
+                `<div>
+                     和苑街道 [ns]
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var feature_group_dd5cff0e245834259e5b6f3107fa874c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_dbfe2f4bd850b358779760b00a4aa14b = L.marker(
+                [39.1521, 117.1706],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_64f7fca7968d8bb9a2fa4fd37026b2cd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4f2eccfb5eaf08e4a0efb24de944e136 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a023dcb58dc6b21e251114c90e19b379 = $(`<div id="html_a023dcb58dc6b21e251114c90e19b379" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：和苑街道</b><br>     所属区：红桥区<br>     65岁以上老年人：5,216人<br>     距最近供给点：2.62 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_4f2eccfb5eaf08e4a0efb24de944e136.setContent(html_a023dcb58dc6b21e251114c90e19b379);
+            
+        
+
+        marker_dbfe2f4bd850b358779760b00a4aa14b.bindPopup(popup_4f2eccfb5eaf08e4a0efb24de944e136)
+        ;
+
+        
+    
+    
+            marker_dbfe2f4bd850b358779760b00a4aa14b.bindTooltip(
+                `<div>
+                     ⚠ 和苑街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dbfe2f4bd850b358779760b00a4aa14b.setIcon(icon_64f7fca7968d8bb9a2fa4fd37026b2cd);
+            
+    
+            var marker_6255230c5866a7faf9ff9263a65c2607 = L.marker(
+                [39.1295, 117.2388],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_c526bb39a783bffda0071a9c97e3a456 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72673e08e7dc50db981881262c62014d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5079b0f4f6accc4069971daa37d2c3fe = $(`<div id="html_5079b0f4f6accc4069971daa37d2c3fe" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：上杭路街道</b><br>     所属区：河东区<br>     65岁以上老年人：13,144人<br>     距最近供给点：2.33 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_72673e08e7dc50db981881262c62014d.setContent(html_5079b0f4f6accc4069971daa37d2c3fe);
+            
+        
+
+        marker_6255230c5866a7faf9ff9263a65c2607.bindPopup(popup_72673e08e7dc50db981881262c62014d)
+        ;
+
+        
+    
+    
+            marker_6255230c5866a7faf9ff9263a65c2607.bindTooltip(
+                `<div>
+                     ⚠ 上杭路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6255230c5866a7faf9ff9263a65c2607.setIcon(icon_c526bb39a783bffda0071a9c97e3a456);
+            
+    
+            var marker_6ff61213fde884b97444b885e618dea3 = L.marker(
+                [39.1201, 117.2554],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_ba7a7327cd58ae244bdad45faebd56a5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_550076fa490bede964303ae199dd5c60 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_63a772e3e60b1297f5b770d12a4d719d = $(`<div id="html_63a772e3e60b1297f5b770d12a4d719d" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：中山门街道</b><br>     所属区：河东区<br>     65岁以上老年人：17,916人<br>     距最近供给点：1.8 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_550076fa490bede964303ae199dd5c60.setContent(html_63a772e3e60b1297f5b770d12a4d719d);
+            
+        
+
+        marker_6ff61213fde884b97444b885e618dea3.bindPopup(popup_550076fa490bede964303ae199dd5c60)
+        ;
+
+        
+    
+    
+            marker_6ff61213fde884b97444b885e618dea3.bindTooltip(
+                `<div>
+                     ⚠ 中山门街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6ff61213fde884b97444b885e618dea3.setIcon(icon_ba7a7327cd58ae244bdad45faebd56a5);
+            
+    
+            var marker_e2d50b352a153e5559379cb3d2257cf6 = L.marker(
+                [39.1601, 117.2106],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_73345ae57785ce1fb30f40c53ef1498d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d0ed345daebd28cfd2ae81c4968a1a65 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_483c2f13d37ddac89388cfe32ccbc43e = $(`<div id="html_483c2f13d37ddac89388cfe32ccbc43e" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：铁东路街道</b><br>     所属区：河北区<br>     65岁以上老年人：13,918人<br>     距最近供给点：1.74 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_d0ed345daebd28cfd2ae81c4968a1a65.setContent(html_483c2f13d37ddac89388cfe32ccbc43e);
+            
+        
+
+        marker_e2d50b352a153e5559379cb3d2257cf6.bindPopup(popup_d0ed345daebd28cfd2ae81c4968a1a65)
+        ;
+
+        
+    
+    
+            marker_e2d50b352a153e5559379cb3d2257cf6.bindTooltip(
+                `<div>
+                     ⚠ 铁东路街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e2d50b352a153e5559379cb3d2257cf6.setIcon(icon_73345ae57785ce1fb30f40c53ef1498d);
+            
+    
+            var marker_bd5f3a3fa82824f0351e5a7140a93bcd = L.marker(
+                [39.1381, 117.1602],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_77180818baa59a4362a4da63c28c51ef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cc07781e226555a3210ba87b8697388e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_71ef94e554658b91f9435e91abacd379 = $(`<div id="html_71ef94e554658b91f9435e91abacd379" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：双环村街道</b><br>     所属区：红桥区<br>     65岁以上老年人：8,957人<br>     距最近供给点：1.72 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_cc07781e226555a3210ba87b8697388e.setContent(html_71ef94e554658b91f9435e91abacd379);
+            
+        
+
+        marker_bd5f3a3fa82824f0351e5a7140a93bcd.bindPopup(popup_cc07781e226555a3210ba87b8697388e)
+        ;
+
+        
+    
+    
+            marker_bd5f3a3fa82824f0351e5a7140a93bcd.bindTooltip(
+                `<div>
+                     ⚠ 双环村街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bd5f3a3fa82824f0351e5a7140a93bcd.setIcon(icon_77180818baa59a4362a4da63c28c51ef);
+            
+    
+            var marker_75a4976288b22fb99a70e9af5ff8666f = L.marker(
+                [39.1072, 117.2451],
+                {
+}
+            ).addTo(feature_group_dd5cff0e245834259e5b6f3107fa874c);
+        
+    
+            var icon_d0580123d753a16fec3932422219cf59 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "exclamation-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7d2402c42cfe6a8518236c702626838 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ac40825a8919d7872ee9aec5e66dbbfe = $(`<div id="html_ac40825a8919d7872ee9aec5e66dbbfe" style="width: 100.0%; height: 100.0%;">     <b>⚠ 可达性沙漠：二号桥街道</b><br>     所属区：河东区<br>     65岁以上老年人：12,976人<br>     距最近供给点：1.52 km<br>     <i>在1500m扩展阈值下，四类设施可达性均为0</i>     </div>`)[0];
+                popup_b7d2402c42cfe6a8518236c702626838.setContent(html_ac40825a8919d7872ee9aec5e66dbbfe);
+            
+        
+
+        marker_75a4976288b22fb99a70e9af5ff8666f.bindPopup(popup_b7d2402c42cfe6a8518236c702626838)
+        ;
+
+        
+    
+    
+            marker_75a4976288b22fb99a70e9af5ff8666f.bindTooltip(
+                `<div>
+                     ⚠ 二号桥街道
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_75a4976288b22fb99a70e9af5ff8666f.setIcon(icon_d0580123d753a16fec3932422219cf59);
+            
+    
+            feature_group_dd5cff0e245834259e5b6f3107fa874c.addTo(map_b8af85bcbaeb458e625e19488a341b82);
+        
+    
+            var layer_control_4ae80698b93c1237dde58780f2be6614_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_e3e005d914ca02f8583ce2a183346461,
+                },
+                overlays :  {
+                    "\u7efc\u5408\u53ef\u8fbe\u6027\uff08\u6c14\u6ce1\u5927\u5c0f/\u989c\u8272\uff09" : feature_group_095fcc60a7aad0d96a38a88ccff66775,
+                    "\u53cc\u53d8\u91cfLISA\u5206\u7c7b\uff08\u5747\u4ef7\u00d7\u7efc\u5408\u53ef\u8fbe\u6027\uff09" : feature_group_4086a465d7073fe4197ad87aa1e26583,
+                    "\u26a0 \u53ef\u8fbe\u6027\u6c99\u6f20\u8857\u9053\uff086\u4e2a\uff09" : feature_group_dd5cff0e245834259e5b6f3107fa874c,
+                },
+            };
+            let layer_control_4ae80698b93c1237dde58780f2be6614 = L.control.layers(
+                layer_control_4ae80698b93c1237dde58780f2be6614_layers.base_layers,
+                layer_control_4ae80698b93c1237dde58780f2be6614_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_b8af85bcbaeb458e625e19488a341b82);
+
+        
+</script>
+</html>
