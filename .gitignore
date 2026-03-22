@@ -1,4 +1,15 @@
-env/
-__pycache__/
+﻿env/
 .idea/
+__pycache__/
 *.pyc
+Thumbs.db
+
+cache/
+cache_*.json
+
+*_tmp.csv
+*_backup*.csv
+
+debug_*.html
+test_page.html
+_docx_extract_numbered.txt
